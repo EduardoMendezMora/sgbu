@@ -4,19 +4,17 @@ Sistema de Gestión de Biblioteca Universitaria. Proyecto Programado de Programa
 
 ## Requisitos
 
-- Windows 10 u 11 (la interfaz es WPF: no corre en Linux ni en Mac)
-- Visual Studio 2026 con la carga "Desarrollo de escritorio de .NET" (incluye .NET 10) y, en
-  "Componentes individuales", **SQL Server Express LocalDB**
+- Windows 10 u 11 (la interfaz es WPF: no corre en Linux ni en Mac).
+- Visual Studio 2026 con la carga "Desarrollo de escritorio de .NET" (incluye .NET 10) y, en "Componentes individuales", **SQL Server Express LocalDB**.
 - Opcional: SQL Server 2022 Developer y SSMS. Si no, alcanza con LocalDB.
 
 ## Instalar (sin Visual Studio)
 
-1. Descargue `SGBU-Instalador.msi` de la versión **ultima** del repositorio
-   (pestaña *Releases* en GitHub) y ejecútelo.
-2. Cree la base de datos una vez. Necesita SQL Server Express LocalDB
-   (`winget install Microsoft.SQLServer.2022.Express` o el instalador de LocalDB) y sqlcmd
-   (`winget install Microsoft.Sqlcmd`). En PowerShell:
-   `& "C:\Program Files\SGBU\database\ejecutar.ps1"`
+1. Descargue `SGBU-Instalador.msi` de la versión **última** del repositorio (pestaña *Releases* en GitHub) y ejecútelo.
+2. Cree la base de datos una vez. Necesita SQL Server Express LocalDB (`winget install Microsoft.SQLServer.2022.Express` o el instalador de LocalDB) y sqlcmd (`winget install Microsoft.Sqlcmd`). En PowerShell:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File "C:\Program Files\SGBU\database\ejecutar.ps1"
+   ```
 3. Abra **SGBU - Biblioteca Universitaria** desde el menú Inicio.
 
 ## Cómo probarlo en Windows
@@ -29,8 +27,8 @@ cd sgbu
 git checkout develop
 
 # 1. Crear la base con los datos de prueba (una sola vez; se puede repetir sin problema)
-.\database\ejecutar.ps1                       # con LocalDB
-# .\database\ejecutar.ps1 -Servidor localhost # si instaló SQL Server 2022 Developer
+.\database\ejecutar.ps1
+# .\database\ejecutar.ps1 -Servidor localhost
 
 # 2. Abrir la aplicación
 dotnet run --project src/SGBU.UI
@@ -39,11 +37,9 @@ dotnet run --project src/SGBU.UI
 O abrir `SGBU.slnx` en Visual Studio, elegir `SGBU.UI` como proyecto de inicio y pulsar F5.
 
 Para entrar: usuario `admin@sgbu.ac.cr` (o el carné `ADM-001`) y contraseña `Sgbu2026!`.
-Con `EST-1001` se entra como estudiante y el menú muestra menos opciones. Los demás
-usuarios de prueba están en `database/README.md`.
+Con `EST-1001` se entra como estudiante y el menú muestra menos opciones. Los demás usuarios de prueba están en `database/README.md`.
 
-**Si usa SQL Server Developer en vez de LocalDB**, cree el archivo
-`src/SGBU.UI/appsettings.Local.json` (no se sube a GitHub) con:
+**Si usa SQL Server Developer en vez de LocalDB**, cree el archivo `src/SGBU.UI/appsettings.Local.json` (no se sube a GitHub) con:
 
 ```json
 { "ConnectionStrings": { "Sgbu": "Server=localhost;Database=SGBU;Integrated Security=True;TrustServerCertificate=True" } }
@@ -52,9 +48,9 @@ usuarios de prueba están en `database/README.md`.
 ### Pruebas
 
 ```powershell
-dotnet test tests/SGBU.Tests          # unitarias, no necesitan base
+dotnet test tests/SGBU.Tests
 $env:SGBU_CONN = "Server=(localdb)\MSSQLLocalDB;Database=SGBU;Integrated Security=True;TrustServerCertificate=True"
-dotnet test tests/SGBU.Data.Tests     # integración contra la base (sin SGBU_CONN se omiten)
+dotnet test tests/SGBU.Data.Tests
 ```
 
 ## Estructura
@@ -98,6 +94,12 @@ controlar el acceso de los usuarios según su rol.
 - WiX: creación del instalador MSI.
 - Git y GitHub: control de versiones y trabajo colaborativo.
 - GitHub Actions: automatización de compilaciones y pruebas.
+- BCrypt.Net: protección de contraseñas mediante hash.
+- QuestPDF: generación de reportes en formato PDF.
+- EPPlus: generación de reportes en formato Excel.
+- LiveCharts2: creación y visualización de gráficos.
+- CommunityToolkit.Mvvm: apoyo para la implementación del patrón MVVM.
+- xUnit: realización de pruebas automatizadas.
 
 ## Documentación del proyecto
 
@@ -112,15 +114,27 @@ en las siguientes carpetas y archivos:
 
 ## Solución de problemas frecuentes
 
-- Si la aplicación no inicia, verificar que se encuentre
-  instalado el entorno de ejecución de .NET requerido.
-- Si existe un error de conexión, comprobar que SQL Server
-  o LocalDB esté disponible.
-- Si no se puede iniciar sesión, verificar que se hayan
-  ejecutado los scripts de creación de la base de datos
-  y que las credenciales sean correctas.
-- Si las pruebas de integración se omiten, revisar la
-  configuración de la variable SGBU_CONN.
+- **LocalDB no instalado:** Si el comando `sqllocaldb` no se reconoce, instalar `SqlLocalDB.msi` de SQL Server Express desde PowerShell como administrador.
+
+- **sqlcmd no instalado:** Ejecutar el siguiente comando en PowerShell:
+
+  ```powershell
+  winget install Microsoft.Sqlcmd
+  ```
+
+  Después de la instalación, cerrar y volver a abrir PowerShell.
+
+- **Ruta de instalación con espacios:** Escribir la ruta entre comillas para evitar errores durante la ejecución.
+
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File "C:\Program Files\SGBU\database\ejecutar.ps1"
+  ```
+
+- Si existe un error de conexión, comprobar que SQL Server o LocalDB esté disponible.
+
+- Si no se puede iniciar sesión, verificar que se hayan ejecutado los scripts de creación de la base de datos y que las credenciales sean correctas.
+
+- Si las pruebas de integración se omiten, revisar la configuración de la variable `SGBU_CONN`.
 
 ## Recomendaciones de seguridad
 
