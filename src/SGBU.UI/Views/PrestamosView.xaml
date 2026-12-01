@@ -22,7 +22,7 @@
     </GroupBox>
 
     <!-- Mensaje -->
-    <TextBlock Grid.Row="1" Text="{Binding Mensaje}" Foreground="{StaticResource ColorMensaje}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,8" />
+    <TextBlock x:Name="txtMensaje" Grid.Row="1" Text="{Binding Mensaje}" Foreground="{StaticResource ColorMensaje}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,8" />
 
     <!-- Búsqueda y alertas de vencimiento -->
     <StackPanel Grid.Row="2" Margin="0,0,0,8">
@@ -35,7 +35,7 @@
     </StackPanel>
 
     <!-- Tabla -->
-    <DataGrid Grid.Row="3" ItemsSource="{Binding Prestamos}" SelectedItem="{Binding PrestamoSeleccionado}"
+    <DataGrid x:Name="tablaPrestamos" Grid.Row="3" ItemsSource="{Binding Prestamos}" SelectedItem="{Binding PrestamoSeleccionado}"
               AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
       <DataGrid.Columns>
         <DataGridTextColumn Header="{StaticResource T_ColCarne}" Binding="{Binding Carne}" Width="75" />

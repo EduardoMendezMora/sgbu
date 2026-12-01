@@ -33,6 +33,18 @@ jobs:
       - name: Tomar capturas
         run: dotnet run --project tools/SGBU.Capturas -c Release -- "${{ github.workspace }}\publicar\SGBU.UI.exe" "${{ github.workspace }}\capturas"
 
+      # Pruebas E2E: abren la aplicación publicada y prueban Login, Préstamos, Devoluciones y
+      # Reportes como lo haría una persona. Antes se vuelve a crear la base, porque las capturas
+      # la cambiaron (pagaron multas, hicieron préstamos).
+      - name: Pruebas E2E (Login, Préstamos, Devoluciones, Reportes)
+        if: success() || failure()
+        shell: pwsh
+        env:
+          SGBU_APP: ${{ github.workspace }}\publicar\SGBU.UI.exe
+        run: |
+          .\database\ejecutar.ps1 -Reiniciar
+          dotnet test tests/SGBU.E2E.Tests -c Release --logger "console;verbosity=normal"
+
       - name: Armar el instalador MSI
         run: dotnet build instalador/SGBU.Instalador.wixproj -c Release -o instalador/salida
 
