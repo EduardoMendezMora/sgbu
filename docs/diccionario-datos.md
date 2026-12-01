@@ -2,7 +2,7 @@
 
 Base de datos `SGBU` en SQL Server 2022. Intercalación `Modern_Spanish_CI_AS` (acepta tildes y ñ, y no distingue mayúsculas).
 
-Scripts en `database/`: `002_tablas.sql`, `003_tabla_multas.sql`, `004_indices.sql`, `006_procedimientos.sql`, `007_ubicacion.sql`.
+Scripts en `database/`: `002_tablas.sql`, `003_tabla_multas.sql`, `004_indices.sql`, `006_procedimientos.sql`, `007_ubicacion.sql`, `008_parametros.sql`.
 
 ## Relaciones
 
@@ -149,11 +149,22 @@ Restricciones: `PK_Auditoria` (Llave primaria)
 
 Índices: `IX_Auditoria_Fecha`, `IX_Auditoria_Usuario`
 
+## Parametros
+
+Reglas que el administrador cambia en Configuración (`008_parametros.sql`).
+
+| Columna | Tipo | ¿Nulo? | Descripción |
+|---|---|---|---|
+| Clave | nvarchar(50) | No | Nombre del parámetro: `MultaPorDia` o `TopeMulta`. |
+| Valor | decimal(10,2) | No | Valor del parámetro, mayor que 0. Iniciales: 50 y 2000. |
+
+Restricciones: `PK_Parametros` (Llave primaria), `CK_Parametros_Valor` (Valor > 0)
+
 ## Stored procedures
 
 | Procedimiento | Qué hace |
 |---|---|
 | `sp_RegistrarPrestamo` | Revisa usuario activo, multas y límite del rol; resta 1 al stock solo si hay; crea el préstamo y lo audita. |
-| `sp_RegistrarDevolucion` | Marca la devolución, suma 1 al stock y, si hay atraso, crea la multa. Devuelve días y monto. |
+| `sp_RegistrarDevolucion` | Marca la devolución, suma 1 al stock y, si hay atraso, crea la multa con el monto por día y el tope de `Parametros`. Devuelve días y monto. |
 | `sp_RenovarPrestamo` | Una sola vez, no vencido y sin reserva pendiente. Suma los días del rol al vencimiento. |
 | `sp_PagarMulta` | Marca la multa como pagada con su fecha y lo audita. |

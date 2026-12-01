@@ -83,6 +83,16 @@ public class RepositorioUsuarios : IRepositorioUsuarios
         return roles;
     }
 
+    public async Task ActualizarRolAsync(Rol rol)
+    {
+        string sql = "UPDATE Roles SET LimitePrestamos = @Limite, DiasPrestamo = @Dias WHERE Id = @Id";
+        using SqlCommand cmd = new SqlCommand(sql, conexion, transaccion);
+        cmd.Parameters.Add("@Limite", SqlDbType.Int).Value = rol.LimitePrestamos;
+        cmd.Parameters.Add("@Dias", SqlDbType.Int).Value = rol.DiasPrestamo;
+        cmd.Parameters.Add("@Id", SqlDbType.Int).Value = rol.Id;
+        await cmd.ExecuteNonQueryAsync();
+    }
+
     public async Task<int> AgregarAsync(Usuario usuario)
     {
         string sql = "INSERT INTO Usuarios (Carne, Dni, Nombre, Apellidos, Email, Telefono, RolId, PasswordHash, Activo) " +

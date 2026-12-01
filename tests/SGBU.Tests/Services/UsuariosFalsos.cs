@@ -27,6 +27,13 @@ internal class UsuariosFalsos : IRepositorioUsuarios
 
     public Task<IReadOnlyList<Rol>> ListarRolesAsync() => Task.FromResult<IReadOnlyList<Rol>>(datos.Roles);
 
+    public Task ActualizarRolAsync(Rol rol)
+    {
+        var posicion = datos.Roles.FindIndex(r => r.Id == rol.Id);
+        datos.Roles[posicion] = rol;
+        return Task.CompletedTask;
+    }
+
     public Task<int> AgregarAsync(Usuario usuario)
     {
         var id = datos.Usuarios.Count + 100;

@@ -100,10 +100,25 @@
   <sys:String x:Key="T_ConfiguracionTitulo">Configuración</sys:String>
   <sys:String x:Key="T_TemaLabel">Tema:</sys:String>
   <sys:String x:Key="T_IdiomaLabel">Idioma:</sys:String>
-  <sys:String x:Key="T_ConfigNota">Los cambios se guardan en esta computadora. Los mensajes de error se muestran en español.</sys:String>
+  <sys:String x:Key="T_ConfigNota">Tema, idioma, letra, conexión y respaldo se guardan en esta computadora. Los mensajes de error se muestran en español.</sys:String>
   <sys:String x:Key="T_Claro">Claro</sys:String>
   <sys:String x:Key="T_Oscuro">Oscuro</sys:String>
   <sys:String x:Key="T_Aplicar">Guardar y aplicar</sys:String>
+  <sys:String x:Key="T_LetraLabel">Tamaño de letra:</sys:String>
+  <sys:String x:Key="T_LetraNormal">Normal</sys:String>
+  <sys:String x:Key="T_LetraGrande">Grande</sys:String>
+  <sys:String x:Key="T_LetraMuyGrande">Muy grande</sys:String>
+  <sys:String x:Key="T_ConexionLabel">Conexión a la base (vacía = la de appsettings.json):</sys:String>
+  <sys:String x:Key="T_ProbarConexion">Probar conexión</sys:String>
+  <sys:String x:Key="T_RespaldoAutomatico">Respaldo automático diario (al entrar un administrador)</sys:String>
+  <sys:String x:Key="T_ReglasTitulo">Reglas de la biblioteca (para todas las computadoras)</sys:String>
+  <sys:String x:Key="T_MultaPorDia">Multa por día de atraso (₡):</sys:String>
+  <sys:String x:Key="T_TopeMulta">Tope de la multa (₡, máximo 2000):</sys:String>
+  <sys:String x:Key="T_LimitesPorRol">Límites por rol:</sys:String>
+  <sys:String x:Key="T_ColRol">Rol</sys:String>
+  <sys:String x:Key="T_ColLimite">Máx. préstamos</sys:String>
+  <sys:String x:Key="T_ColDias">Días de préstamo</sys:String>
+  <sys:String x:Key="T_GuardarReglas">Guardar reglas</sys:String>
   <sys:String x:Key="T_Pagina">Página</sys:String>
   <sys:String x:Key="T_De">de</sys:String>
   <sys:String x:Key="T_Materiales">materiales</sys:String>

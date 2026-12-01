@@ -24,6 +24,7 @@ public class UnidadDeTrabajoSql : IUnidadDeTrabajo
         Reservas = new RepositorioReservas(conexion, transaccion);
         Auditoria = new RepositorioAuditoria(conexion, transaccion);
         Reportes = new RepositorioReportes(conexion, transaccion);
+        Parametros = new RepositorioParametros(conexion, transaccion);
     }
 
     public IRepositorioMateriales Materiales { get; }
@@ -39,6 +40,8 @@ public class UnidadDeTrabajoSql : IUnidadDeTrabajo
     public IRepositorioAuditoria Auditoria { get; }
 
     public IRepositorioReportes Reportes { get; }
+
+    public IRepositorioParametros Parametros { get; }
 
     // Abre la conexión y empieza la transacción.
     public static async Task<UnidadDeTrabajoSql> AbrirAsync(string cadenaConexion)

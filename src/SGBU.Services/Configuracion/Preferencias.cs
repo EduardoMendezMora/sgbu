@@ -2,13 +2,27 @@ using System.Text.Json;
 
 namespace SGBU.Services.Configuracion;
 
-// Tema e idioma elegidos. Se guardan en un archivo JSON en la carpeta del usuario de Windows
-// (AppData\SGBU\configuracion.json), así cada computadora recuerda su configuración.
+// Preferencias de ESTA computadora: tema, idioma, tamaño de letra, conexión a la base y
+// respaldo automático. Se guardan en un archivo JSON en la carpeta del usuario de Windows
+// (AppData\SGBU\configuracion.json). Lo que vale para todos (multas, límites) va en la base.
 public class Preferencias
 {
+    public const int LetraNormal = 12;
+
+    public const int LetraGrande = 14;
+
+    public const int LetraMuyGrande = 16;
+
     public string Tema { get; set; } = "Claro";
 
     public string Idioma { get; set; } = "es";
+
+    public int TamanoLetra { get; set; } = LetraNormal;
+
+    // Vacía = se usa la de appsettings.json.
+    public string CadenaConexion { get; set; } = string.Empty;
+
+    public bool RespaldoAutomatico { get; set; } = true;
 
     public static string RutaPorDefecto()
     {
@@ -45,6 +59,16 @@ public class Preferencias
         if (preferencias.Idioma != "es" && preferencias.Idioma != "en")
         {
             preferencias.Idioma = "es";
+        }
+
+        if (preferencias.TamanoLetra != LetraNormal && preferencias.TamanoLetra != LetraGrande && preferencias.TamanoLetra != LetraMuyGrande)
+        {
+            preferencias.TamanoLetra = LetraNormal;
+        }
+
+        if (preferencias.CadenaConexion == null)
+        {
+            preferencias.CadenaConexion = string.Empty;
         }
 
         return preferencias;

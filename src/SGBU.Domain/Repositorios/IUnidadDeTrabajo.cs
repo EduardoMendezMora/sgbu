@@ -21,6 +21,8 @@ public interface IUnidadDeTrabajo : IAsyncDisposable
 
     IRepositorioReportes Reportes { get; }
 
+    IRepositorioParametros Parametros { get; }
+
     Task ConfirmarAsync();
 
     Task RevertirAsync();

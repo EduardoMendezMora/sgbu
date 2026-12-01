@@ -17,6 +17,7 @@ internal class UnidadFalsa : IUnidadDeTrabajo
         Multas = new MultasFalsas(fabrica);
         Reservas = new ReservasFalsas(fabrica);
         Auditoria = new AuditoriaFalsa(pendientes, fabrica.Auditoria);
+        Parametros = new ParametrosFalsos(fabrica);
     }
 
     public IRepositorioMateriales Materiales { get; }
@@ -32,6 +33,8 @@ internal class UnidadFalsa : IUnidadDeTrabajo
     public IRepositorioAuditoria Auditoria { get; }
 
     public IRepositorioReportes Reportes => new ReportesFalsos();
+
+    public IRepositorioParametros Parametros { get; }
 
     public Task ConfirmarAsync()
     {

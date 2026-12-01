@@ -26,6 +26,8 @@ internal class FabricaFalsa : IFabricaUnidadDeTrabajo
 
     public int Confirmaciones { get; set; }
 
+    public ParametrosMulta ParametrosMulta { get; set; } = ParametrosMulta.PorDefecto();
+
     public Task<IUnidadDeTrabajo> CrearAsync()
     {
         return Task.FromResult<IUnidadDeTrabajo>(new UnidadFalsa(this));

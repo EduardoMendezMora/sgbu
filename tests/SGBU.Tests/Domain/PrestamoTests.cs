@@ -164,5 +164,24 @@ public class PrestamoTests
         Assert.Throws<OperacionNoPermitidaException>(() => multa.Pagar(Hoy.AddDays(1)));
     }
 
+    [Fact]
+    public void ParametrosMulta_PorDefecto_SonLosDelEnunciado()
+    {
+        var parametros = ParametrosMulta.PorDefecto();
+
+        Assert.Equal(50m, parametros.MontoPorDia);
+        Assert.Equal(2000m, parametros.Tope);
+    }
+
+    [Theory]
+    [InlineData(-1, 100)]
+    [InlineData(0, 100)]
+    [InlineData(100, 99)]
+    [InlineData(50, 2001)]
+    public void ParametrosMulta_Invalidos_SeRechazan(decimal porDia, decimal tope)
+    {
+        Assert.Throws<DatoInvalidoException>(() => new ParametrosMulta(porDia, tope));
+    }
+
     private static Rol Estudiante() => new(3, "Estudiante", limitePrestamos: 3, diasPrestamo: 7);
 }

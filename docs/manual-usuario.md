@@ -136,7 +136,19 @@ Muestra quién hizo qué y cuándo. Se puede filtrar por acción o usuario y por
 
 ## 10. Configuración (todos)
 
-Elija tema **claro u oscuro** e idioma **español o inglés** y pulse **Guardar y aplicar**. La
-configuración queda guardada en esa computadora.
+Elija tema **claro u oscuro**, idioma **español o inglés** y **tamaño de letra** (normal, grande
+o muy grande), y pulse **Guardar y aplicar**. Esto queda guardado en esa computadora.
+
+**Administrador**, además:
+
+- **Conexión a la base:** si la base está en otro servidor, escriba la cadena de conexión, pulse
+  **Probar conexión** y luego **Guardar y aplicar**. Se usa la próxima vez que abra el programa.
+  Vacía = la de `appsettings.json`.
+- **Respaldo automático diario:** si está marcado, la primera vez que un administrador entra cada
+  día se guarda un respaldo XML en `%AppData%\SGBU\Respaldos`. Se conservan los últimos 7.
+- **Reglas de la biblioteca** (valen para todas las computadoras porque se guardan en la base):
+  multa por día de atraso, tope de la multa (máximo ₡2000) y, por cada rol, el máximo de
+  préstamos a la vez y los días de préstamo. Pulse **Guardar reglas**. Se aplican desde el
+  siguiente préstamo o devolución; los préstamos que ya existen no cambian.
 
 ![Tema oscuro en inglés](imagenes/18_tema_oscuro_ingles.png)

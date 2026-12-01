@@ -11,6 +11,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Catálogo: ubicación de cada material y búsqueda por género (`007_ubicacion.sql`).
 - Alertas de préstamos vencidos y por vencer (hoy o en 2 días) en "Préstamos" y "Mis préstamos".
 - Multas: consulta por usuario, estado (pendiente, pagada o todas) y rango de fechas.
+- Configuración: tamaño de letra; conexión a la base con botón para probarla; respaldo
+  automático diario (últimos 7); multa por día, tope y límites por rol editables
+  (`008_parametros.sql`, `sp_RegistrarDevolucion` lee la tabla `Parametros`).
 
 ## [1.0.0] - 2026-11-21
 

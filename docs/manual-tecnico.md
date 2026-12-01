@@ -41,6 +41,11 @@ SGBU.UI  ──►  SGBU.Services  ──►  SGBU.Domain  ◄──  SGBU.Data
   `DataSet.ReadXml`, se convierte cada fila en un objeto de Domain (los constructores validan) y
   solo si no hubo ningún error se guarda todo en una transacción. Así un archivo con un dato malo
   no deja la base a medias. Se compara por ISBN y por carné para no duplicar.
+- **Dos lugares para la configuración:** lo que es de cada computadora (tema, idioma, letra,
+  conexión, respaldo automático) va en `%AppData%\SGBU\configuracion.json`; lo que vale para toda
+  la biblioteca (multa por día, tope, límites por rol) va en la base (`Parametros` y `Roles`),
+  porque así todas las computadoras usan las mismas reglas y `sp_RegistrarDevolucion` las lee.
+- **Tamaño de letra:** `ServicioVentanas` le pone `FontSize` a cada ventana y los controles lo heredan.
 - **Tema e idioma:** `Temas/*.xaml` (colores) e `Idiomas/*.xaml` (textos). Las vistas usan
   `{StaticResource clave}`. La preferencia se guarda en `%AppData%\SGBU\configuracion.json`.
 

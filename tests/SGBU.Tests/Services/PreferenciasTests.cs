@@ -52,4 +52,38 @@ public class PreferenciasTests
         Assert.Equal("es", preferencias.Idioma);
         File.Delete(ruta);
     }
+
+    [Fact]
+    public void GuardarYCargar_ConservaLetraConexionYRespaldo()
+    {
+        var ruta = Path.Combine(Path.GetTempPath(), "sgbu-" + Guid.NewGuid(), "configuracion.json");
+        var preferencias = new Preferencias
+        {
+            TamanoLetra = Preferencias.LetraGrande,
+            CadenaConexion = "Server=localhost;Database=SGBU;Integrated Security=True",
+            RespaldoAutomatico = false,
+        };
+
+        preferencias.Guardar(ruta);
+        var leidas = Preferencias.Cargar(ruta);
+
+        Assert.Equal(14, leidas.TamanoLetra);
+        Assert.Equal("Server=localhost;Database=SGBU;Integrated Security=True", leidas.CadenaConexion);
+        Assert.False(leidas.RespaldoAutomatico);
+        Directory.Delete(Path.GetDirectoryName(ruta)!, true);
+    }
+
+    [Fact]
+    public void Cargar_TamanoDeLetraDesconocido_UsaElNormal()
+    {
+        var ruta = Path.Combine(Path.GetTempPath(), "sgbu-letra-" + Guid.NewGuid() + ".json");
+        File.WriteAllText(ruta, "{ \"TamanoLetra\": 40, \"CadenaConexion\": null }");
+
+        var preferencias = Preferencias.Cargar(ruta);
+
+        Assert.Equal(Preferencias.LetraNormal, preferencias.TamanoLetra);
+        Assert.Equal(string.Empty, preferencias.CadenaConexion);
+        Assert.True(preferencias.RespaldoAutomatico);
+        File.Delete(ruta);
+    }
 }

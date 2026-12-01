@@ -15,6 +15,9 @@ public interface IRepositorioUsuarios
 
     Task<IReadOnlyList<Rol>> ListarRolesAsync();
 
+    // Cambia el límite de préstamos y los días de préstamo de un rol.
+    Task ActualizarRolAsync(Rol rol);
+
     Task<int> AgregarAsync(Usuario usuario);
 
     Task ActualizarAsync(Usuario usuario);
