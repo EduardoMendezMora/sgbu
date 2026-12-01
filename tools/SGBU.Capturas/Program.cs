@@ -85,6 +85,10 @@ try
     Thread.Sleep(3000);
     Foto(principal, "14_auditoria.png");
 
+    ElegirMenu(principal, "Configuración");
+    Thread.Sleep(3000);
+    Foto(principal, "14b_configuracion_admin.png");
+
     // 3. Estudiante: el menú tiene menos opciones y no hay formulario
     principal.FindFirstDescendant(cf => cf.ByAutomationId("btnCerrarSesion")).AsButton().Invoke();
     Thread.Sleep(2000);

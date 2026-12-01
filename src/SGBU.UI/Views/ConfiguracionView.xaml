@@ -1,6 +1,9 @@
 <UserControl x:Class="SGBU.UI.Views.ConfiguracionView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <UserControl.Resources>
+    <BooleanToVisibilityConverter x:Key="Visible" />
+  </UserControl.Resources>
   <ScrollViewer VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="20" Width="440" HorizontalAlignment="Left">
       <TextBlock Text="{StaticResource T_ConfiguracionTitulo}" FontSize="16" FontWeight="Bold" Margin="0,0,0,12" />
