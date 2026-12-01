@@ -11,6 +11,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Catálogo: ubicación de cada material y búsqueda por género (`007_ubicacion.sql`).
 - Alertas de préstamos vencidos y por vencer (hoy o en 2 días) en "Préstamos" y "Mis préstamos".
 - Multas: consulta por usuario, estado (pendiente, pagada o todas) y rango de fechas.
+- Documentación: casos de uso, diagramas UML (Mermaid), stored procedures y 10 ADR.
 - Instalación automática: `SGBU-Setup.exe` instala LocalDB y SGBU; la aplicación crea o
   actualiza la base sola al abrirse (`PreparadorBaseDeDatos`, `Parametros.VersionBase`).
 - Pruebas E2E con FlaUI (`tests/SGBU.E2E.Tests`): login, préstamo, devolución con y sin

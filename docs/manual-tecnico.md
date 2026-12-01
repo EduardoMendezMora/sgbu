@@ -23,6 +23,8 @@ SGBU.UI  ──►  SGBU.Services  ──►  SGBU.Domain  ◄──  SGBU.Data
 
 ## Decisiones importantes
 
+Cada decisión está explicada con contexto y alternativas en los [ADR](adr/README.md). Ver también los [diagramas UML](diagramas-uml.md), los [casos de uso](casos-de-uso.md) y los [stored procedures](procedimientos-almacenados.md).
+
 - **Una sola tabla `Materiales`** con columna `Tipo`; en C# hay herencia. El repositorio lee
   `Tipo` y crea un `Libro`, una `Revista` o una `Tesis`.
 - **Consultas parametrizadas** siempre (`cmd.Parameters.Add`), nunca texto concatenado: evita la
