@@ -33,6 +33,8 @@
         <DataGridTextColumn Header="{StaticResource T_ColTitulo}" Binding="{Binding Titulo}" Width="*" />
         <DataGridTextColumn Header="{StaticResource T_ColAutor}" Binding="{Binding Autor}" Width="*" />
         <DataGridTextColumn Header="{StaticResource T_ColTipo}" Binding="{Binding Tipo}" Width="65" />
+        <DataGridTextColumn Header="{StaticResource T_ColGenero}" Binding="{Binding Categoria}" Width="100" />
+        <DataGridTextColumn Header="{StaticResource T_ColUbicacion}" Binding="{Binding Ubicacion}" Width="110" />
         <DataGridTextColumn Header="{StaticResource T_ColDisponibles}" Binding="{Binding StockDisponible}" Width="80" />
         <DataGridTextColumn Header="{StaticResource T_ColTotal}" Binding="{Binding StockTotal}" Width="50" />
       </DataGrid.Columns>
@@ -64,6 +66,8 @@
           <TextBox Text="{Binding Anio}" />
           <Label Content="{StaticResource T_Categoria}" />
           <TextBox Text="{Binding Categoria}" />
+          <Label Content="{StaticResource T_Ubicacion}" />
+          <TextBox Text="{Binding Ubicacion}" />
           <Label Content="{StaticResource T_Ejemplares}" />
           <TextBox Text="{Binding StockTotal}" />
 

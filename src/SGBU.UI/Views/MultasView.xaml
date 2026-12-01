@@ -12,8 +12,14 @@
     <!-- Búsqueda -->
     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
       <Label Content="{StaticResource T_MultasBuscar}" />
-      <TextBox Text="{Binding TextoBuscar}" Width="200" />
-      <Button Content="{StaticResource T_BotonBuscar}" Command="{Binding BuscarCommand}" Margin="10,0,0,0" Padding="10,0" />
+      <TextBox Text="{Binding TextoBuscar}" Width="150" />
+      <Label Content="{StaticResource T_Estado}" Margin="10,0,0,0" />
+      <ComboBox x:Name="cmbEstado" ItemsSource="{Binding Estados}" SelectedItem="{Binding EstadoSeleccionado}" Width="100" />
+      <Label Content="{StaticResource T_Desde}" Margin="10,0,0,0" />
+      <DatePicker SelectedDate="{Binding Desde}" />
+      <Label Content="{StaticResource T_Hasta}" Margin="10,0,0,0" />
+      <DatePicker SelectedDate="{Binding Hasta}" />
+      <Button Content="{StaticResource T_BotonBuscar}" Command="{Binding BuscarCommand}" Margin="10,0,0,0" Padding="10,0" IsDefault="True" />
     </StackPanel>
 
     <!-- Tabla -->
@@ -26,6 +32,8 @@
         <DataGridTextColumn Header="{StaticResource T_ColDiasAtraso}" Binding="{Binding DiasAtraso}" Width="90" />
         <DataGridTextColumn Header="{StaticResource T_ColMonto}" Binding="{Binding Monto, StringFormat=N0}" Width="80" />
         <DataGridTextColumn Header="{StaticResource T_ColFecha}" Binding="{Binding FechaGeneracion, StringFormat=dd/MM/yyyy}" Width="80" />
+        <DataGridTextColumn Header="{StaticResource T_ColEstado}" Binding="{Binding Estado}" Width="75" />
+        <DataGridTextColumn Header="{StaticResource T_ColFechaPago}" Binding="{Binding FechaPago, StringFormat=dd/MM/yyyy}" Width="80" />
       </DataGrid.Columns>
     </DataGrid>
 

@@ -10,6 +10,7 @@ Scripts SQL del proyecto, numerados en el orden en que se ejecutan.
 | `004_indices.sql` | Índices para búsquedas y reportes |
 | `005_datos_iniciales.sql` | Datos de prueba |
 | `006_procedimientos.sql` | Stored procedures: prestar, devolver (genera la multa), renovar y pagar multa |
+| `007_ubicacion.sql` | Columna `Ubicacion` de Materiales e índice para buscar por género. Actualiza una base ya instalada sin perder datos |
 | `pruebas/verificar_restricciones.sql` | Intenta guardar datos inválidos y comprueba que la base los rechaza |
 
 Todos los scripts se pueden ejecutar varias veces sin error ni datos duplicados.

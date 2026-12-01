@@ -2,7 +2,7 @@
 
 Base de datos `SGBU` en SQL Server 2022. Intercalación `Modern_Spanish_CI_AS` (acepta tildes y ñ, y no distingue mayúsculas).
 
-Scripts en `database/`: `002_tablas.sql`, `003_tabla_multas.sql`, `004_indices.sql`, `006_procedimientos.sql`.
+Scripts en `database/`: `002_tablas.sql`, `003_tabla_multas.sql`, `004_indices.sql`, `006_procedimientos.sql`, `007_ubicacion.sql`.
 
 ## Relaciones
 
@@ -60,7 +60,8 @@ Libros, revistas y tesis en una sola tabla (columna Tipo).
 | Autor | nvarchar(150) | No | Autor o autores. |
 | Editorial | nvarchar(100) | Sí | Editorial (opcional). |
 | AnioPublicacion | smallint | Sí | Año de publicación, entre 1450 y 2100. |
-| Categoria | nvarchar(60) | Sí | Área del conocimiento (opcional). |
+| Categoria | nvarchar(60) | Sí | Género o área del conocimiento (opcional). En la aplicación se llama "Género". |
+| Ubicacion | nvarchar(60) | Sí | Dónde está en la biblioteca, por ejemplo "Estante A-1" (opcional). Se agrega en `007_ubicacion.sql`. |
 | StockTotal | int | No | Ejemplares que tiene la biblioteca. |
 | StockDisponible | int | No | Ejemplares que no están prestados. Entre 0 y StockTotal. |
 | Activo | bit | No | 1 = aparece en el catálogo. |
@@ -74,7 +75,7 @@ Libros, revistas y tesis en una sola tabla (columna Tipo).
 
 Restricciones: `CK_Materiales_Anio` (Regla (CHECK)), `CK_Materiales_CamposPorTipo` (Regla (CHECK)), `CK_Materiales_IsbnDigitos` (Regla (CHECK)), `CK_Materiales_Stock` (Regla (CHECK)), `CK_Materiales_Tipo` (Regla (CHECK)), `PK_Materiales` (Llave primaria), `UQ_Materiales_Isbn` (Único)
 
-Índices: `IX_Materiales_Autor`, `IX_Materiales_StockDisponible`, `IX_Materiales_Tipo_Categoria`, `IX_Materiales_Titulo`
+Índices: `IX_Materiales_Autor`, `IX_Materiales_Categoria`, `IX_Materiales_StockDisponible`, `IX_Materiales_Tipo_Categoria`, `IX_Materiales_Titulo`
 
 ## Prestamos
 

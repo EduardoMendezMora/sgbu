@@ -10,4 +10,7 @@ public static class ReglasBiblioteca
     public const decimal TopeMulta = 2000m;
 
     public const int StockCritico = 3;
+
+    /// <summary>Se avisa cuando a un préstamo le quedan estos días o menos para vencer.</summary>
+    public const int DiasAlertaVencimiento = 2;
 }

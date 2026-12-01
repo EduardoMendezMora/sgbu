@@ -1,3 +1,5 @@
+using SGBU.Domain.Reglas;
+
 namespace SGBU.Domain.Repositorios;
 
 // Un préstamo con los datos del usuario y del material, para mostrarlo en una tabla.
@@ -28,6 +30,24 @@ public class PrestamoDetalle
         {
             int dias = (DateTime.Today - FechaVencimiento.Date).Days;
             return dias > 0 ? dias : 0;
+        }
+    }
+
+    // Días que faltan para vencer (negativo si ya venció).
+    public int DiasParaVencer
+    {
+        get
+        {
+            return (FechaVencimiento.Date - DateTime.Today).Days;
+        }
+    }
+
+    // True si vence hoy o dentro de pocos días (ReglasBiblioteca.DiasAlertaVencimiento).
+    public bool VencePronto
+    {
+        get
+        {
+            return DiasParaVencer >= 0 && DiasParaVencer <= ReglasBiblioteca.DiasAlertaVencimiento;
         }
     }
 }

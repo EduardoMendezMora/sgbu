@@ -10,8 +10,9 @@ public interface IRepositorioMultas
 
     Task<IReadOnlyList<Multa>> ListarPendientesDeUsuarioAsync(int usuarioId);
 
-    // Multas pendientes con usuario y material. Si usuarioId es null, trae las de todos.
-    Task<IReadOnlyList<MultaDetalle>> ListarPendientesDetalleAsync(string? texto, int? usuarioId);
+    // Multas con usuario y material. Cada filtro en null significa "no filtrar por eso":
+    // texto (carné o nombre), usuario, estado y rango de fechas de generación.
+    Task<IReadOnlyList<MultaDetalle>> ListarDetalleAsync(string? texto, int? usuarioId, EstadoMulta? estado, DateTime? desde, DateTime? hasta);
 
     Task<int> AgregarAsync(Multa multa);
 

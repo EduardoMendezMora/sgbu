@@ -15,11 +15,14 @@ internal class MultasFalsas : IRepositorioMultas
         Task.FromResult(datos.UsuariosConMulta.Contains(usuarioId)
             || datos.Multas.Any(m => m.UsuarioId == usuarioId && m.Estado == EstadoMulta.Pendiente));
 
-    public Task<IReadOnlyList<MultaDetalle>> ListarPendientesDetalleAsync(string? texto, int? usuarioId)
+    public Task<IReadOnlyList<MultaDetalle>> ListarDetalleAsync(string? texto, int? usuarioId, EstadoMulta? estado, DateTime? desde, DateTime? hasta)
     {
         var lista = datos.Multas
-            .Where(m => m.Estado == EstadoMulta.Pendiente && (usuarioId == null || m.UsuarioId == usuarioId))
-            .Select(m => new MultaDetalle { Id = m.Id, UsuarioId = m.UsuarioId, Monto = m.Monto, DiasAtraso = m.DiasAtraso })
+            .Where(m => estado == null || m.Estado == estado)
+            .Where(m => usuarioId == null || m.UsuarioId == usuarioId)
+            .Where(m => desde == null || m.FechaGeneracion.Date >= desde.Value.Date)
+            .Where(m => hasta == null || m.FechaGeneracion.Date <= hasta.Value.Date)
+            .Select(m => new MultaDetalle { Id = m.Id, UsuarioId = m.UsuarioId, Monto = m.Monto, DiasAtraso = m.DiasAtraso, Estado = m.Estado.ToString(), FechaGeneracion = m.FechaGeneracion })
             .ToList();
         return Task.FromResult<IReadOnlyList<MultaDetalle>>(lista);
     }

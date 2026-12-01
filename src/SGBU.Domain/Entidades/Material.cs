@@ -63,7 +63,11 @@ public abstract class Material
         }
     }
 
+    /// <summary>Género del material (en la base se llama Categoria).</summary>
     public string? Categoria { get; init; }
+
+    /// <summary>Dónde está en la biblioteca, por ejemplo "Estante A-1".</summary>
+    public string? Ubicacion { get; init; }
 
     public bool Activo { get; init; } = true;
 

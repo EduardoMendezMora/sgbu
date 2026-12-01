@@ -34,15 +34,16 @@ rol ve solo las opciones que puede usar.
 
 ## 3. Catálogo
 
-Escriba parte del título, autor o ISBN, elija el tipo si quiere y pulse **Buscar**. Se muestran
-10 materiales por página; use **Anterior** y **Siguiente** para moverse.
+Escriba parte del título, autor, ISBN o género, elija el tipo si quiere y pulse **Buscar**. Se muestran
+10 materiales por página; use **Anterior** y **Siguiente** para moverse. La tabla muestra el
+género y la **ubicación** de cada material (por ejemplo *Estante A-1*), para saber dónde buscarlo.
 
 ![Catálogo](imagenes/03_catalogo_admin.png)
 
 **Administrador:** al hacer clic en una fila, sus datos pasan al formulario de la derecha para
 editarlos. **Nuevo** limpia el formulario para agregar otro. Los campos cambian según el tipo
 (edición para libros; número y periodicidad para revistas; universidad, grado y tutor para tesis).
-El ISBN debe ser un ISBN-13 válido.
+El ISBN debe ser un ISBN-13 válido y el año de publicación debe estar entre 1450 y el año próximo.
 
 ![Editar material](imagenes/04_catalogo_editar.png)
 
@@ -72,16 +73,22 @@ crea la multa sola: ₡50 por día de atraso, con un máximo de ₡2000.
 **Renovar:** elija el préstamo y pulse **Renovar**. Se puede una sola vez, no si ya venció y no si
 otra persona reservó el material.
 
+**Alertas:** debajo de la búsqueda aparece un aviso con los préstamos vencidos y los que vencen
+hoy o en los próximos 2 días.
+
 ## 6. Mis préstamos (todos)
 
-Cada usuario ve sus préstamos activos y puede renovarlos. Abajo aparecen sus multas pendientes;
+Cada usuario ve sus préstamos activos y puede renovarlos. Arriba aparece un aviso si tiene
+préstamos vencidos o que vencen pronto (hoy o en los próximos 2 días). Abajo aparecen sus multas pendientes;
 mientras tenga multas no puede pedir préstamos.
 
 ![Mis préstamos y multas](imagenes/16_mis_prestamos_y_multas.png)
 
 ## 7. Multas (administrador)
 
-Lista de multas pendientes con el total. Elija una y pulse **Registrar pago**.
+Consulta de multas con el total. Se puede filtrar por **usuario** (carné o nombre), **estado**
+(pendientes, pagadas o todas) y **fechas** (desde / hasta, según el día en que se generó la
+multa). Para cobrar, elija una multa pendiente y pulse **Registrar pago**.
 
 ![Multas](imagenes/09_multas.png)
 

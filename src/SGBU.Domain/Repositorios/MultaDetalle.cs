@@ -1,6 +1,6 @@
 namespace SGBU.Domain.Repositorios;
 
-// Una multa pendiente con los datos del usuario y del material, para mostrarla en una tabla.
+// Una multa con los datos del usuario y del material, para mostrarla en una tabla.
 public class MultaDetalle
 {
     public int Id { get; set; }
@@ -18,4 +18,9 @@ public class MultaDetalle
     public decimal Monto { get; set; }
 
     public DateTime FechaGeneracion { get; set; }
+
+    // "Pendiente" o "Pagada".
+    public string Estado { get; set; } = "Pendiente";
+
+    public DateTime? FechaPago { get; set; }
 }

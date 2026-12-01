@@ -153,6 +153,7 @@ public class ServicioImportacion
                 datos.Autor = Texto(fila, "Autor") ?? string.Empty;
                 datos.Editorial = Texto(fila, "Editorial");
                 datos.Categoria = Texto(fila, "Categoria");
+                datos.Ubicacion = Texto(fila, "Ubicacion");
                 datos.StockTotal = Entero(fila, "StockTotal") ?? -1;
                 datos.Edicion = Texto(fila, "Edicion");
                 datos.NumeroVolumen = Texto(fila, "NumeroVolumen");

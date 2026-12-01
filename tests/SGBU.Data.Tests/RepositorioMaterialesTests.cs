@@ -70,12 +70,25 @@ public class RepositorioMaterialesTests
     }
 
     [FactConBase]
+    public async Task Buscar_PorGenero_YTraeLaUbicacion()
+    {
+        await using var uow = await BaseDeDatos.AbrirAsync();
+
+        var redes = await uow.Materiales.BuscarAsync("redes", null, 1, 10);
+
+        var libro = Assert.Single(redes.Elementos);
+        Assert.Equal("Redes", libro.Categoria);
+        Assert.Equal("Estante B-3", libro.Ubicacion);
+    }
+
+    [FactConBase]
     public async Task Agregar_YLuegoLeer_DevuelveLoMismo()
     {
         await using var uow = await BaseDeDatos.AbrirAsync();
         var nueva = new Tesis("9780000000019", "Tesis de prueba", "Autor Prueba", 2, "UH", "Licenciatura", "Tutor X")
         {
             Categoria = "Pruebas",
+            Ubicacion = "Sala de tesis T-9",
             AnioPublicacion = 2026,
         };
 
@@ -84,6 +97,7 @@ public class RepositorioMaterialesTests
 
         Assert.Equal("UH", leida.Universidad);
         Assert.Equal("Tutor X", leida.Tutor);
+        Assert.Equal("Sala de tesis T-9", leida.Ubicacion);
         Assert.Equal(2, leida.StockDisponible);
     }
 

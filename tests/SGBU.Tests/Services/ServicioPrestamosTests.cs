@@ -1,5 +1,6 @@
 using SGBU.Domain.Entidades;
 using SGBU.Domain.Excepciones;
+using SGBU.Domain.Repositorios;
 using SGBU.Services.Prestamos;
 using SGBU.Services.Seguridad;
 using Xunit;
@@ -9,6 +10,7 @@ namespace SGBU.Tests.Services;
 public class ServicioPrestamosTests
 {
     private const string Hash = "$2b$11$vjXiYk5DCKFhMyyikFj60.hwFToLc0LKwceoGPBPZZyC8F7QIm4Vy";
+
     private static readonly Sesion Admin = new(1, "Ana Rojas", "Administrador", DateTime.Now);
     private static readonly Sesion Carlos = new(4, "Carlos Jiménez", "Estudiante", DateTime.Now);
     private static readonly Sesion Maria = new(5, "María Vargas", "Estudiante", DateTime.Now);
@@ -131,6 +133,46 @@ public class ServicioPrestamosTests
         Assert.Equal(10, Assert.Single(mios).Id);
         Assert.Equal(2, todos.Count);
         await Assert.ThrowsAsync<OperacionNoPermitidaException>(() => servicio.ListarActivosAsync(Carlos, null));
+    }
+
+    [Fact]
+    public void TextoAlertas_AvisaVencidosYLosQueVencenPronto()
+    {
+        var lista = new List<PrestamoDetalle>
+        {
+            new PrestamoDetalle { Titulo = "Vencido", FechaVencimiento = DateTime.Today.AddDays(-3) },
+            new PrestamoDetalle { Titulo = "Clean Code", FechaVencimiento = DateTime.Today },
+            new PrestamoDetalle { Titulo = "Effective Java", FechaVencimiento = DateTime.Today.AddDays(1) },
+            new PrestamoDetalle { Titulo = "Lejano", FechaVencimiento = DateTime.Today.AddDays(10) },
+        };
+
+        var texto = ServicioPrestamos.TextoAlertas(lista);
+
+        Assert.Contains("1 préstamo(s) vencido(s)", texto);
+        Assert.Contains("Clean Code (hoy)", texto);
+        Assert.Contains("Effective Java (mañana)", texto);
+        Assert.DoesNotContain("Lejano", texto);
+    }
+
+    [Fact]
+    public void TextoAlertas_SinNadaQueAvisar_DevuelveVacio()
+    {
+        var lista = new List<PrestamoDetalle> { new PrestamoDetalle { Titulo = "Lejano", FechaVencimiento = DateTime.Today.AddDays(5) } };
+
+        Assert.Equal(string.Empty, ServicioPrestamos.TextoAlertas(lista));
+    }
+
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(2, true)]
+    [InlineData(3, false)]
+    [InlineData(-1, false)]
+    public void VencePronto_SoloHoyOEnLosProximosDosDias(int dias, bool esperado)
+    {
+        var prestamo = new PrestamoDetalle { FechaVencimiento = DateTime.Today.AddDays(dias) };
+
+        Assert.Equal(esperado, prestamo.VencePronto);
+        Assert.Equal(dias, prestamo.DiasParaVencer);
     }
 
     private static Prestamo PrestamoDeCarlos(int id) =>

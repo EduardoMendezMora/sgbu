@@ -12,7 +12,11 @@
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
 
-    <TextBlock Grid.Row="0" Text="{StaticResource T_Menu_MisPrestamos}" FontSize="16" FontWeight="Bold" Margin="0,0,0,8" />
+    <StackPanel Grid.Row="0" Margin="0,0,0,8">
+      <TextBlock Text="{StaticResource T_Menu_MisPrestamos}" FontSize="16" FontWeight="Bold" />
+      <!-- Alertas de vencimiento (vacío si no hay nada que avisar) -->
+      <TextBlock x:Name="txtAlertas" Text="{Binding Alertas}" Foreground="{StaticResource ColorMensaje}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,4,0,0" />
+    </StackPanel>
 
     <DataGrid Grid.Row="1" ItemsSource="{Binding Prestamos}" SelectedItem="{Binding PrestamoSeleccionado}"
               AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">

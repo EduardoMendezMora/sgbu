@@ -35,7 +35,10 @@
   <sys:String x:Key="T_ColAutor">Author</sys:String>
   <sys:String x:Key="T_Editorial">Publisher:</sys:String>
   <sys:String x:Key="T_Anio">Year:</sys:String>
-  <sys:String x:Key="T_Categoria">Category:</sys:String>
+  <sys:String x:Key="T_Categoria">Genre:</sys:String>
+  <sys:String x:Key="T_Ubicacion">Location:</sys:String>
+  <sys:String x:Key="T_ColGenero">Genre</sys:String>
+  <sys:String x:Key="T_ColUbicacion">Location</sys:String>
   <sys:String x:Key="T_Ejemplares">Number of copies:</sys:String>
   <sys:String x:Key="T_Edicion">Edition:</sys:String>
   <sys:String x:Key="T_NumeroVolumen">Issue / volume:</sys:String>
@@ -86,6 +89,12 @@
   <sys:String x:Key="T_AuditoriaBuscar">Action or user:</sys:String>
   <sys:String x:Key="T_Desde">From:</sys:String>
   <sys:String x:Key="T_Hasta">To:</sys:String>
+  <sys:String x:Key="T_Estado">Status:</sys:String>
+  <sys:String x:Key="T_Todas">All</sys:String>
+  <sys:String x:Key="T_Pendientes">Pending</sys:String>
+  <sys:String x:Key="T_Pagadas">Paid</sys:String>
+  <sys:String x:Key="T_ColEstado">Status</sys:String>
+  <sys:String x:Key="T_ColFechaPago">Paid on</sys:String>
   <sys:String x:Key="T_ColAccion">Action</sys:String>
   <sys:String x:Key="T_ColEntidad">Table</sys:String>
   <sys:String x:Key="T_ColDetalle">Detail</sys:String>

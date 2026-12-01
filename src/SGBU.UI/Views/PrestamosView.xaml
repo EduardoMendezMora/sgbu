@@ -24,11 +24,14 @@
     <!-- Mensaje -->
     <TextBlock Grid.Row="1" Text="{Binding Mensaje}" Foreground="{StaticResource ColorMensaje}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,8" />
 
-    <!-- Búsqueda -->
-    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,8">
-      <Label Content="{StaticResource T_PrestamosActivosBuscar}" />
-      <TextBox Text="{Binding TextoBuscar}" Width="200" />
-      <Button Content="{StaticResource T_BotonBuscar}" Command="{Binding BuscarCommand}" Margin="10,0,0,0" Padding="10,0" />
+    <!-- Búsqueda y alertas de vencimiento -->
+    <StackPanel Grid.Row="2" Margin="0,0,0,8">
+      <StackPanel Orientation="Horizontal">
+        <Label Content="{StaticResource T_PrestamosActivosBuscar}" />
+        <TextBox Text="{Binding TextoBuscar}" Width="200" />
+        <Button Content="{StaticResource T_BotonBuscar}" Command="{Binding BuscarCommand}" Margin="10,0,0,0" Padding="10,0" />
+      </StackPanel>
+      <TextBlock x:Name="txtAlertas" Text="{Binding Alertas}" Foreground="{StaticResource ColorMensaje}" TextWrapping="Wrap" Margin="0,4,0,0" />
     </StackPanel>
 
     <!-- Tabla -->

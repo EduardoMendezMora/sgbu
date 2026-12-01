@@ -56,20 +56,26 @@ public class RepositorioMultas : IRepositorioMultas
         return lista;
     }
 
-    public async Task<IReadOnlyList<MultaDetalle>> ListarPendientesDetalleAsync(string? texto, int? usuarioId)
+    public async Task<IReadOnlyList<MultaDetalle>> ListarDetalleAsync(string? texto, int? usuarioId, EstadoMulta? estado, DateTime? desde, DateTime? hasta)
     {
+        // "hasta" incluye todo ese día: se busca menor que el día siguiente.
         string sql = "SELECT mu.Id, mu.UsuarioId, u.Carne, u.Nombre + ' ' + u.Apellidos AS Usuario, m.Titulo, " +
-                     "mu.DiasAtraso, mu.Monto, mu.FechaGeneracion " +
+                     "mu.DiasAtraso, mu.Monto, mu.FechaGeneracion, mu.Estado, mu.FechaPago " +
                      "FROM Multas mu " +
                      "INNER JOIN Usuarios u ON u.Id = mu.UsuarioId " +
                      "INNER JOIN Prestamos p ON p.Id = mu.PrestamoId " +
                      "INNER JOIN Materiales m ON m.Id = p.MaterialId " +
-                     "WHERE mu.Estado = 'Pendiente' " +
+                     "WHERE (@Estado IS NULL OR mu.Estado = @Estado) " +
+                     "AND (@Desde IS NULL OR mu.FechaGeneracion >= @Desde) " +
+                     "AND (@Hasta IS NULL OR mu.FechaGeneracion < @Hasta) " +
                      "AND (@UsuarioId IS NULL OR mu.UsuarioId = @UsuarioId) " +
                      "AND (@Texto IS NULL OR u.Carne LIKE @Texto OR u.Nombre LIKE @Texto OR u.Apellidos LIKE @Texto) " +
-                     "ORDER BY mu.FechaGeneracion";
+                     "ORDER BY mu.FechaGeneracion DESC";
         using SqlCommand cmd = new SqlCommand(sql, conexion, transaccion);
         cmd.Parameters.Add("@UsuarioId", SqlDbType.Int).Value = (object?)usuarioId ?? DBNull.Value;
+        cmd.Parameters.Add("@Estado", SqlDbType.NVarChar, 10).Value = estado == null ? DBNull.Value : estado.ToString();
+        cmd.Parameters.Add("@Desde", SqlDbType.DateTime2).Value = desde == null ? DBNull.Value : desde.Value.Date;
+        cmd.Parameters.Add("@Hasta", SqlDbType.DateTime2).Value = hasta == null ? DBNull.Value : hasta.Value.Date.AddDays(1);
         cmd.Parameters.Add("@Texto", SqlDbType.NVarChar, 130).Value =
             string.IsNullOrWhiteSpace(texto) ? DBNull.Value : "%" + texto.Trim() + "%";
 
@@ -86,6 +92,8 @@ public class RepositorioMultas : IRepositorioMultas
             detalle.DiasAtraso = (int)reader["DiasAtraso"];
             detalle.Monto = (decimal)reader["Monto"];
             detalle.FechaGeneracion = (DateTime)reader["FechaGeneracion"];
+            detalle.Estado = (string)reader["Estado"];
+            detalle.FechaPago = reader["FechaPago"] as DateTime?;
             lista.Add(detalle);
         }
 

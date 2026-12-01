@@ -57,7 +57,7 @@ public class RepositorioMateriales : IRepositorioMateriales
     // las filas de la página con OFFSET / FETCH.
     public async Task<Pagina<Material>> BuscarAsync(string? texto, TipoMaterial? tipo, int numeroPagina, int tamanoPagina)
     {
-        string filtro = " WHERE (@Texto IS NULL OR Titulo LIKE @Texto OR Autor LIKE @Texto OR Isbn LIKE @Texto)" +
+        string filtro = " WHERE (@Texto IS NULL OR Titulo LIKE @Texto OR Autor LIKE @Texto OR Isbn LIKE @Texto OR Categoria LIKE @Texto)" +
                         " AND (@Tipo IS NULL OR Tipo = @Tipo)";
 
         using SqlCommand cmdTotal = new SqlCommand("SELECT COUNT(*) FROM Materiales" + filtro, conexion, transaccion);
@@ -83,10 +83,10 @@ public class RepositorioMateriales : IRepositorioMateriales
 
     public async Task<int> AgregarAsync(Material material)
     {
-        string sql = "INSERT INTO Materiales (Tipo, Isbn, Titulo, Autor, Editorial, AnioPublicacion, Categoria, " +
+        string sql = "INSERT INTO Materiales (Tipo, Isbn, Titulo, Autor, Editorial, AnioPublicacion, Categoria, Ubicacion, " +
                      "StockTotal, StockDisponible, Activo, Edicion, NumeroVolumen, Periodicidad, Universidad, GradoAcademico, Tutor) " +
                      "OUTPUT INSERTED.Id " +
-                     "VALUES (@Tipo, @Isbn, @Titulo, @Autor, @Editorial, @Anio, @Categoria, " +
+                     "VALUES (@Tipo, @Isbn, @Titulo, @Autor, @Editorial, @Anio, @Categoria, @Ubicacion, " +
                      "@StockTotal, @StockDisponible, @Activo, @Edicion, @NumeroVolumen, @Periodicidad, @Universidad, @Grado, @Tutor)";
         using SqlCommand cmd = new SqlCommand(sql, conexion, transaccion);
         AgregarParametros(cmd, material);
@@ -104,7 +104,7 @@ public class RepositorioMateriales : IRepositorioMateriales
     public async Task ActualizarAsync(Material material)
     {
         string sql = "UPDATE Materiales SET Tipo = @Tipo, Isbn = @Isbn, Titulo = @Titulo, Autor = @Autor, " +
-                     "Editorial = @Editorial, AnioPublicacion = @Anio, Categoria = @Categoria, StockTotal = @StockTotal, " +
+                     "Editorial = @Editorial, AnioPublicacion = @Anio, Categoria = @Categoria, Ubicacion = @Ubicacion, StockTotal = @StockTotal, " +
                      "StockDisponible = @StockDisponible, Activo = @Activo, Edicion = @Edicion, NumeroVolumen = @NumeroVolumen, " +
                      "Periodicidad = @Periodicidad, Universidad = @Universidad, GradoAcademico = @Grado, Tutor = @Tutor " +
                      "WHERE Id = @Id";
@@ -152,6 +152,7 @@ public class RepositorioMateriales : IRepositorioMateriales
         cmd.Parameters.Add("@Editorial", SqlDbType.NVarChar, 100).Value = (object?)m.Editorial ?? DBNull.Value;
         cmd.Parameters.Add("@Anio", SqlDbType.SmallInt).Value = (object?)m.AnioPublicacion ?? DBNull.Value;
         cmd.Parameters.Add("@Categoria", SqlDbType.NVarChar, 60).Value = (object?)m.Categoria ?? DBNull.Value;
+        cmd.Parameters.Add("@Ubicacion", SqlDbType.NVarChar, 60).Value = (object?)m.Ubicacion ?? DBNull.Value;
         cmd.Parameters.Add("@StockTotal", SqlDbType.Int).Value = m.StockTotal;
         cmd.Parameters.Add("@StockDisponible", SqlDbType.Int).Value = m.StockDisponible;
         cmd.Parameters.Add("@Activo", SqlDbType.Bit).Value = m.Activo;
@@ -207,6 +208,7 @@ public class RepositorioMateriales : IRepositorioMateriales
                 Editorial = reader["Editorial"] as string,
                 AnioPublicacion = reader["AnioPublicacion"] as short?,
                 Categoria = reader["Categoria"] as string,
+                Ubicacion = reader["Ubicacion"] as string,
                 Activo = (bool)reader["Activo"],
             };
         }
@@ -217,6 +219,7 @@ public class RepositorioMateriales : IRepositorioMateriales
                 Editorial = reader["Editorial"] as string,
                 AnioPublicacion = reader["AnioPublicacion"] as short?,
                 Categoria = reader["Categoria"] as string,
+                Ubicacion = reader["Ubicacion"] as string,
                 Activo = (bool)reader["Activo"],
             };
         }
@@ -227,6 +230,7 @@ public class RepositorioMateriales : IRepositorioMateriales
                 Editorial = reader["Editorial"] as string,
                 AnioPublicacion = reader["AnioPublicacion"] as short?,
                 Categoria = reader["Categoria"] as string,
+                Ubicacion = reader["Ubicacion"] as string,
                 Activo = (bool)reader["Activo"],
             };
         }
