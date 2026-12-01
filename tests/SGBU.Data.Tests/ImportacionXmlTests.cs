@@ -80,6 +80,8 @@ public class ImportacionXmlTests
 
         public IRepositorioReportes Reportes => real.Reportes;
 
+        public IRepositorioParametros Parametros => real.Parametros;
+
         public Task ConfirmarAsync() => Task.CompletedTask;
 
         public Task RevertirAsync() => Task.CompletedTask;

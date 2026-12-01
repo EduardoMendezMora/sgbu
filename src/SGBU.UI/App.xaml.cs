@@ -35,21 +35,30 @@ public partial class App : Application
             return;
         }
 
-        // Tema e idioma guardados en esta computadora.
-        Apariencia.Aplicar(Preferencias.Cargar(Preferencias.RutaPorDefecto()));
+        // Tema, idioma y letra guardados en esta computadora.
+        // Si el administrador escribió otra conexión en Configuración, se usa esa.
+        Preferencias preferencias = Preferencias.Cargar(Preferencias.RutaPorDefecto());
+        Apariencia.Aplicar(preferencias);
+        if (!string.IsNullOrWhiteSpace(preferencias.CadenaConexion))
+        {
+            cadena = preferencias.CadenaConexion;
+        }
 
         // Aquí se crean los objetos y se le pasa a cada uno lo que necesita.
         FabricaUnidadDeTrabajoSql fabrica = new FabricaUnidadDeTrabajoSql(cadena);
         HasherBCrypt hasher = new HasherBCrypt();
+        ServicioReportes reportes = new ServicioReportes(fabrica);
         Servicios servicios = new Servicios(
             new ServicioAutenticacion(fabrica, hasher),
             new ServicioCatalogo(fabrica),
             new ServicioUsuarios(fabrica, hasher),
             new ServicioPrestamos(fabrica),
             new ServicioMultas(fabrica),
-            new ServicioReportes(fabrica),
+            reportes,
             new ServicioAuditoria(fabrica),
-            new ServicioImportacion(fabrica, hasher));
+            new ServicioImportacion(fabrica, hasher),
+            new ServicioConfiguracion(fabrica),
+            new ServicioRespaldoAutomatico(reportes));
 
         ServicioVentanas ventanas = new ServicioVentanas(servicios);
         ventanas.MostrarLogin();

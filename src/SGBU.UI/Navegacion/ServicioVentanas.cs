@@ -68,6 +68,7 @@ public class ServicioVentanas : IServicioVentanas
     {
         Window? anterior = ventanaActual;
         ventanaActual = nueva;
+        nueva.FontSize = Apariencia.TamanoLetra;
         nueva.Closed += AlCerrarVentana;
         nueva.Show();
 

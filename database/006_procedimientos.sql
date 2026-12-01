@@ -81,7 +81,7 @@ GO
 
 /* ---------- Registrar una devolución ----------
    Devuelve los días de atraso y el monto de la multa (0 si llegó a tiempo).
-   Multa: ₡50 por día, con tope de ₡2000. */
+   Multa: monto por día y tope de la tabla Parametros (008_parametros.sql); si no están, ₡50 y ₡2000. */
 CREATE OR ALTER PROCEDURE dbo.sp_RegistrarDevolucion
     @PrestamoId      INT,
     @RegistradoPorId INT,
@@ -107,9 +107,16 @@ BEGIN
     IF @DiasAtraso < 0
         SET @DiasAtraso = 0;
 
-    SET @Monto = @DiasAtraso * 50;
-    IF @Monto > 2000
-        SET @Monto = 2000;
+    DECLARE @porDia DECIMAL(10, 2) = 50, @tope DECIMAL(10, 2) = 2000;
+    IF OBJECT_ID(N'dbo.Parametros', N'U') IS NOT NULL
+    BEGIN
+        SELECT @porDia = Valor FROM dbo.Parametros WHERE Clave = N'MultaPorDia';
+        SELECT @tope = Valor FROM dbo.Parametros WHERE Clave = N'TopeMulta';
+    END
+
+    SET @Monto = @DiasAtraso * @porDia;
+    IF @Monto > @tope
+        SET @Monto = @tope;
 
     IF @@TRANCOUNT = 0
     BEGIN

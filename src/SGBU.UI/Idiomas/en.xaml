@@ -100,10 +100,24 @@
   <sys:String x:Key="T_ConfiguracionTitulo">Settings</sys:String>
   <sys:String x:Key="T_TemaLabel">Theme:</sys:String>
   <sys:String x:Key="T_IdiomaLabel">Language:</sys:String>
-  <sys:String x:Key="T_ConfigNota">Settings are saved on this computer. Error messages are shown in Spanish.</sys:String>
+  <sys:String x:Key="T_ConfigNota">Theme, language, font, connection and backup are saved on this computer. Error messages are shown in Spanish.</sys:String>
   <sys:String x:Key="T_Claro">Light</sys:String>
   <sys:String x:Key="T_Oscuro">Dark</sys:String>
   <sys:String x:Key="T_Aplicar">Save and apply</sys:String>
+  <sys:String x:Key="T_LetraLabel">Font size:</sys:String>
+  <sys:String x:Key="T_LetraNormal">Normal</sys:String>
+  <sys:String x:Key="T_LetraGrande">Large</sys:String>
+  <sys:String x:Key="T_LetraMuyGrande">Extra large</sys:String>
+  <sys:String x:Key="T_ConexionLabel">Database connection (empty = appsettings.json):</sys:String>
+  <sys:String x:Key="T_ProbarConexion">Test connection</sys:String>
+  <sys:String x:Key="T_RespaldoAutomatico">Daily automatic backup (when an administrator signs in)</sys:String>
+  <sys:String x:Key="T_ReglasTitulo">Library rules (for all computers)</sys:String>
+  <sys:String x:Key="T_MultaPorDia">Fine per day late (₡):</sys:String>
+  <sys:String x:Key="T_TopeMulta">Fine cap (₡, maximum 2000):</sys:String>
+  <sys:String x:Key="T_LimitesPorRol">Limits per role:</sys:String>
+  <sys:String x:Key="T_ColLimite">Max. loans</sys:String>
+  <sys:String x:Key="T_ColDias">Loan days</sys:String>
+  <sys:String x:Key="T_GuardarReglas">Save rules</sys:String>
   <sys:String x:Key="T_Pagina">Page</sys:String>
   <sys:String x:Key="T_De">of</sys:String>
   <sys:String x:Key="T_Materiales">items</sys:String>

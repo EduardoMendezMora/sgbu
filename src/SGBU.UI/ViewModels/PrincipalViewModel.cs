@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SGBU.Services.Configuracion;
+using SGBU.Services.Respaldo;
 using SGBU.Services.Seguridad;
 using SGBU.UI.Navegacion;
 
@@ -38,6 +40,12 @@ public partial class PrincipalViewModel : ObservableObject
         AgregarSiPuede("T_Menu_Configuracion", Permiso.Preferencias);
 
         OpcionSeleccionada = Opciones[0];
+
+        // Respaldo automático: si está activado, una vez al día al entrar un administrador.
+        if (Preferencias.Cargar(Preferencias.RutaPorDefecto()).RespaldoAutomatico)
+        {
+            RespaldoAutomaticoCommand.Execute(null);
+        }
     }
 
     public Sesion Sesion { get; }
@@ -78,7 +86,7 @@ public partial class PrincipalViewModel : ObservableObject
                 VistaActual = new AuditoriaViewModel(servicios.Auditoria, Sesion);
                 break;
             default:
-                VistaActual = new ConfiguracionViewModel(Sesion, ventanas);
+                VistaActual = new ConfiguracionViewModel(Sesion, ventanas, servicios.Configuracion);
                 break;
         }
     }
@@ -94,6 +102,20 @@ public partial class PrincipalViewModel : ObservableObject
         if (Sesion.Puede(permiso))
         {
             Opciones.Add(new OpcionMenu(Textos.Texto(claveTitulo), permiso));
+        }
+    }
+
+    [RelayCommand]
+    private async Task RespaldoAutomatico()
+    {
+        try
+        {
+            await servicios.RespaldoAutomatico.EjecutarSiTocaAsync(Sesion, ServicioRespaldoAutomatico.CarpetaPorDefecto(), DateTime.Today);
+        }
+        catch (Exception)
+        {
+            // Si falla (por ejemplo, sin espacio en disco) no se interrumpe al usuario;
+            // el respaldo se vuelve a intentar la próxima vez que entre.
         }
     }
 }

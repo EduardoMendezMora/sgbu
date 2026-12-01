@@ -1,5 +1,6 @@
 using SGBU.Services.Auditoria;
 using SGBU.Services.Catalogo;
+using SGBU.Services.Configuracion;
 using SGBU.Services.Multas;
 using SGBU.Services.Prestamos;
 using SGBU.Services.Reportes;
@@ -20,7 +21,9 @@ public class Servicios
         ServicioMultas multas,
         ServicioReportes reportes,
         ServicioAuditoria auditoria,
-        ServicioImportacion importacion)
+        ServicioImportacion importacion,
+        ServicioConfiguracion configuracion,
+        ServicioRespaldoAutomatico respaldoAutomatico)
     {
         Autenticacion = autenticacion;
         Catalogo = catalogo;
@@ -30,6 +33,8 @@ public class Servicios
         Reportes = reportes;
         Auditoria = auditoria;
         Importacion = importacion;
+        Configuracion = configuracion;
+        RespaldoAutomatico = respaldoAutomatico;
     }
 
     public ServicioAutenticacion Autenticacion { get; }
@@ -47,4 +52,8 @@ public class Servicios
     public ServicioAuditoria Auditoria { get; }
 
     public ServicioImportacion Importacion { get; }
+
+    public ServicioConfiguracion Configuracion { get; }
+
+    public ServicioRespaldoAutomatico RespaldoAutomatico { get; }
 }

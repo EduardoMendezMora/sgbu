@@ -1,6 +1,5 @@
 using SGBU.Domain.Entidades;
 using SGBU.Domain.Excepciones;
-using SGBU.Domain.Reglas;
 using SGBU.Domain.Repositorios;
 using SGBU.Services.Seguridad;
 
@@ -40,7 +39,7 @@ public class ServicioPrestamos
         string texto = string.Empty;
         if (vencidos > 0)
         {
-            texto = "⚠ " + vencidos + " préstamo(s) vencido(s): cada día suma ₡" + ReglasBiblioteca.MultaPorDia.ToString("N0") + " de multa.";
+            texto = "⚠ " + vencidos + " préstamo(s) vencido(s): cada día de atraso suma multa.";
         }
 
         if (pronto.Count > 0)
