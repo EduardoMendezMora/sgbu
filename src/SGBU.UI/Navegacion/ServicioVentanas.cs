@@ -50,6 +50,19 @@ public class ServicioVentanas : IServicioVentanas
         return null;
     }
 
+    public string? PedirRutaParaAbrir(string filtro)
+    {
+        OpenFileDialog dialogo = new OpenFileDialog();
+        dialogo.Filter = filtro;
+
+        if (dialogo.ShowDialog() == true)
+        {
+            return dialogo.FileName;
+        }
+
+        return null;
+    }
+
     // Muestra la ventana nueva y cierra la anterior.
     private void Cambiar(Window nueva)
     {

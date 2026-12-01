@@ -37,6 +37,10 @@ SGBU.UI  ──►  SGBU.Services  ──►  SGBU.Domain  ◄──  SGBU.Data
 - **Paginación en el servidor** con `OFFSET ... FETCH`.
 - **Errores:** SQL Server avisa con `THROW 50001...`; el repositorio lo convierte en una
   excepción del dominio y la pantalla muestra el mensaje.
+- **Importación XML en dos pasos** (`ServicioImportacion`): se lee el archivo con
+  `DataSet.ReadXml`, se convierte cada fila en un objeto de Domain (los constructores validan) y
+  solo si no hubo ningún error se guarda todo en una transacción. Así un archivo con un dato malo
+  no deja la base a medias. Se compara por ISBN y por carné para no duplicar.
 - **Tema e idioma:** `Temas/*.xaml` (colores) e `Idiomas/*.xaml` (textos). Las vistas usan
   `{StaticResource clave}`. La preferencia se guarda en `%AppData%\SGBU\configuracion.json`.
 

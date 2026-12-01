@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Sin publicar]
+
+### Agregado
+- Importar materiales y usuarios desde XML (pantalla Reportes, solo administrador), con
+  validación de estructura y de cada dato; si hay un error no se guarda nada.
+- Validación del año de publicación (entre 1450 y el año siguiente al actual).
+
 ## [1.0.0] - 2026-11-21
 
 ### Agregado

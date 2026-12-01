@@ -7,6 +7,7 @@ using SGBU.Services.Configuracion;
 using SGBU.Services.Multas;
 using SGBU.Services.Prestamos;
 using SGBU.Services.Reportes;
+using SGBU.Services.Respaldo;
 using SGBU.Services.Seguridad;
 using SGBU.Services.Usuarios;
 using SGBU.UI.Navegacion;
@@ -47,7 +48,8 @@ public partial class App : Application
             new ServicioPrestamos(fabrica),
             new ServicioMultas(fabrica),
             new ServicioReportes(fabrica),
-            new ServicioAuditoria(fabrica));
+            new ServicioAuditoria(fabrica),
+            new ServicioImportacion(fabrica, hasher));
 
         ServicioVentanas ventanas = new ServicioVentanas(servicios);
         ventanas.MostrarLogin();
