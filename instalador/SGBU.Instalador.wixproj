@@ -7,4 +7,9 @@
     <Platform>x64</Platform>
   </PropertyGroup>
 
+  <!-- La carpeta Setup es otro proyecto (SGBU-Setup.exe): no se mezcla con el .msi. -->
+  <ItemGroup>
+    <Compile Remove="Setup\**" />
+  </ItemGroup>
+
 </Project>
