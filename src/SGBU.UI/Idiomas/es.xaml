@@ -115,7 +115,6 @@
   <sys:String x:Key="T_MultaPorDia">Multa por día de atraso (₡):</sys:String>
   <sys:String x:Key="T_TopeMulta">Tope de la multa (₡, máximo 2000):</sys:String>
   <sys:String x:Key="T_LimitesPorRol">Límites por rol:</sys:String>
-  <sys:String x:Key="T_ColRol">Rol</sys:String>
   <sys:String x:Key="T_ColLimite">Máx. préstamos</sys:String>
   <sys:String x:Key="T_ColDias">Días de préstamo</sys:String>
   <sys:String x:Key="T_GuardarReglas">Guardar reglas</sys:String>

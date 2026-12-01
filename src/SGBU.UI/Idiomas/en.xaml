@@ -115,7 +115,6 @@
   <sys:String x:Key="T_MultaPorDia">Fine per day late (₡):</sys:String>
   <sys:String x:Key="T_TopeMulta">Fine cap (₡, maximum 2000):</sys:String>
   <sys:String x:Key="T_LimitesPorRol">Limits per role:</sys:String>
-  <sys:String x:Key="T_ColRol">Role</sys:String>
   <sys:String x:Key="T_ColLimite">Max. loans</sys:String>
   <sys:String x:Key="T_ColDias">Loan days</sys:String>
   <sys:String x:Key="T_GuardarReglas">Save rules</sys:String>
