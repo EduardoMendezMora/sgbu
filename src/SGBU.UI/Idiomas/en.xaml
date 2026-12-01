@@ -37,7 +37,6 @@
   <sys:String x:Key="T_Anio">Year:</sys:String>
   <sys:String x:Key="T_Categoria">Genre:</sys:String>
   <sys:String x:Key="T_Ubicacion">Location:</sys:String>
-  <sys:String x:Key="T_ColGenero">Genre</sys:String>
   <sys:String x:Key="T_ColUbicacion">Location</sys:String>
   <sys:String x:Key="T_Ejemplares">Number of copies:</sys:String>
   <sys:String x:Key="T_Edicion">Edition:</sys:String>
@@ -78,7 +77,7 @@
   <sys:String x:Key="T_MisMultas">My pending fines</sys:String>
   <sys:String x:Key="T_ColMaterial">Item</sys:String>
   <sys:String x:Key="T_ColMonto">Amount (₡)</sys:String>
-  <sys:String x:Key="T_MultasBuscar">Pending fines. Search user:</sys:String>
+  <sys:String x:Key="T_MultasBuscar">Search user:</sys:String>
   <sys:String x:Key="T_ColFecha">Date</sys:String>
   <sys:String x:Key="T_RegistrarPago">Register payment</sys:String>
   <sys:String x:Key="T_Reporte">Report:</sys:String>

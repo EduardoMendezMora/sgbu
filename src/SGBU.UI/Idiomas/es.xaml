@@ -37,7 +37,6 @@
   <sys:String x:Key="T_Anio">Año:</sys:String>
   <sys:String x:Key="T_Categoria">Género:</sys:String>
   <sys:String x:Key="T_Ubicacion">Ubicación:</sys:String>
-  <sys:String x:Key="T_ColGenero">Género</sys:String>
   <sys:String x:Key="T_ColUbicacion">Ubicación</sys:String>
   <sys:String x:Key="T_Ejemplares">Cantidad de ejemplares:</sys:String>
   <sys:String x:Key="T_Edicion">Edición:</sys:String>
@@ -78,7 +77,7 @@
   <sys:String x:Key="T_MisMultas">Mis multas pendientes</sys:String>
   <sys:String x:Key="T_ColMaterial">Material</sys:String>
   <sys:String x:Key="T_ColMonto">Monto (₡)</sys:String>
-  <sys:String x:Key="T_MultasBuscar">Multas pendientes. Buscar usuario:</sys:String>
+  <sys:String x:Key="T_MultasBuscar">Buscar usuario:</sys:String>
   <sys:String x:Key="T_ColFecha">Fecha</sys:String>
   <sys:String x:Key="T_RegistrarPago">Registrar pago</sys:String>
   <sys:String x:Key="T_Reporte">Reporte:</sys:String>
