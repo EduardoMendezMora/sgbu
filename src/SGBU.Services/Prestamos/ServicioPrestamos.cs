@@ -1,5 +1,6 @@
 using SGBU.Domain.Entidades;
 using SGBU.Domain.Excepciones;
+using SGBU.Domain.Reglas;
 using SGBU.Domain.Repositorios;
 using SGBU.Services.Seguridad;
 
@@ -15,6 +16,44 @@ public class ServicioPrestamos
     public ServicioPrestamos(IFabricaUnidadDeTrabajo fabrica)
     {
         this.fabrica = fabrica;
+    }
+
+    // Texto de aviso para la pantalla: préstamos vencidos y los que vencen pronto.
+    // Devuelve "" si no hay nada que avisar.
+    public static string TextoAlertas(IReadOnlyList<PrestamoDetalle> prestamos)
+    {
+        int vencidos = 0;
+        List<string> pronto = new List<string>();
+
+        foreach (PrestamoDetalle prestamo in prestamos)
+        {
+            if (prestamo.DiasAtraso > 0)
+            {
+                vencidos++;
+            }
+            else if (prestamo.VencePronto)
+            {
+                pronto.Add(prestamo.Titulo + " (" + CuandoVence(prestamo.DiasParaVencer) + ")");
+            }
+        }
+
+        string texto = string.Empty;
+        if (vencidos > 0)
+        {
+            texto = "⚠ " + vencidos + " préstamo(s) vencido(s): cada día suma ₡" + ReglasBiblioteca.MultaPorDia.ToString("N0") + " de multa.";
+        }
+
+        if (pronto.Count > 0)
+        {
+            if (texto.Length > 0)
+            {
+                texto += Environment.NewLine;
+            }
+
+            texto += "⏰ Vencen pronto: " + string.Join(", ", pronto) + ".";
+        }
+
+        return texto;
     }
 
     public async Task<Prestamo> RegistrarAsync(Sesion sesion, string carne, string isbn)
@@ -102,6 +141,21 @@ public class ServicioPrestamos
     {
         await using IUnidadDeTrabajo uow = await fabrica.CrearAsync();
         return await uow.Prestamos.ListarActivosDetalleAsync(null, sesion.UsuarioId);
+    }
+
+    private static string CuandoVence(int dias)
+    {
+        if (dias == 0)
+        {
+            return "hoy";
+        }
+
+        if (dias == 1)
+        {
+            return "mañana";
+        }
+
+        return "en " + dias + " días";
     }
 
     private static void RevisarPermiso(Sesion sesion)

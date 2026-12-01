@@ -21,6 +21,8 @@ public class FormularioMaterial
 
     public string? Categoria { get; set; }
 
+    public string? Ubicacion { get; set; }
+
     public int StockTotal { get; set; }
 
     public bool Activo { get; set; } = true;
@@ -49,6 +51,7 @@ public class FormularioMaterial
         datos.Editorial = material.Editorial;
         datos.AnioPublicacion = material.AnioPublicacion;
         datos.Categoria = material.Categoria;
+        datos.Ubicacion = material.Ubicacion;
         datos.StockTotal = material.StockTotal;
         datos.Activo = material.Activo;
 

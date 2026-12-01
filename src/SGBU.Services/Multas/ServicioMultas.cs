@@ -27,17 +27,24 @@ public class ServicioMultas
         return total;
     }
 
-    public async Task<IReadOnlyList<MultaDetalle>> ListarPendientesAsync(Sesion sesion, string? texto)
+    // Consulta del administrador: por usuario (carné o nombre), estado y fechas.
+    // Cualquier filtro en null significa "todos".
+    public async Task<IReadOnlyList<MultaDetalle>> BuscarAsync(Sesion sesion, string? texto, EstadoMulta? estado, DateTime? desde, DateTime? hasta)
     {
         RevisarPermiso(sesion);
+        if (desde != null && hasta != null && desde.Value.Date > hasta.Value.Date)
+        {
+            throw new DatoInvalidoException("La fecha \"desde\" no puede ser posterior a \"hasta\".");
+        }
+
         await using IUnidadDeTrabajo uow = await fabrica.CrearAsync();
-        return await uow.Multas.ListarPendientesDetalleAsync(texto, null);
+        return await uow.Multas.ListarDetalleAsync(texto, null, estado, desde, hasta);
     }
 
     public async Task<IReadOnlyList<MultaDetalle>> ListarMisMultasAsync(Sesion sesion)
     {
         await using IUnidadDeTrabajo uow = await fabrica.CrearAsync();
-        return await uow.Multas.ListarPendientesDetalleAsync(null, sesion.UsuarioId);
+        return await uow.Multas.ListarDetalleAsync(null, sesion.UsuarioId, EstadoMulta.Pendiente, null, null);
     }
 
     public async Task PagarAsync(Sesion sesion, int multaId)

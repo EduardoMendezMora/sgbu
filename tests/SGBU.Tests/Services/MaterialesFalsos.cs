@@ -16,7 +16,7 @@ internal class MaterialesFalsos : IRepositorioMateriales
     public Task<Pagina<Material>> BuscarAsync(string? texto, TipoMaterial? tipo, int numeroPagina, int tamanoPagina)
     {
         var filtrados = datos
-            .Where(m => texto == null || m.Titulo.Contains(texto, StringComparison.OrdinalIgnoreCase))
+            .Where(m => texto == null || m.Titulo.Contains(texto, StringComparison.OrdinalIgnoreCase) || (m.Categoria ?? string.Empty).Contains(texto, StringComparison.OrdinalIgnoreCase))
             .Where(m => tipo == null || m.Tipo == tipo)
             .ToList();
         var pagina = filtrados.Skip((numeroPagina - 1) * tamanoPagina).Take(tamanoPagina).ToList();

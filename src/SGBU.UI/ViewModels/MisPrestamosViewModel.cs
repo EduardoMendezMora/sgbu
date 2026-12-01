@@ -25,6 +25,9 @@ public partial class MisPrestamosViewModel : ObservableObject
     [ObservableProperty]
     private string mensaje = string.Empty;
 
+    [ObservableProperty]
+    private string alertas = string.Empty;
+
     public MisPrestamosViewModel(ServicioPrestamos servicio, ServicioMultas servicioMultas, Sesion sesion)
     {
         this.servicio = servicio;
@@ -68,6 +71,7 @@ public partial class MisPrestamosViewModel : ObservableObject
         try
         {
             IReadOnlyList<PrestamoDetalle> lista = await servicio.ListarMisPrestamosAsync(sesion);
+            Alertas = ServicioPrestamos.TextoAlertas(lista);
             Prestamos.Clear();
             foreach (PrestamoDetalle prestamo in lista)
             {

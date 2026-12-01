@@ -60,6 +60,9 @@ public partial class CatalogoViewModel : ObservableObject
     private string stockTotal = "1";
 
     [ObservableProperty]
+    private string ubicacion = string.Empty;
+
+    [ObservableProperty]
     private string edicion = string.Empty;
 
     [ObservableProperty]
@@ -139,6 +142,7 @@ public partial class CatalogoViewModel : ObservableObject
         Editorial = string.Empty;
         Anio = string.Empty;
         Categoria = string.Empty;
+        Ubicacion = string.Empty;
         StockTotal = "1";
         Edicion = string.Empty;
         NumeroVolumen = string.Empty;
@@ -181,6 +185,7 @@ public partial class CatalogoViewModel : ObservableObject
         datos.Editorial = Editorial;
         datos.AnioPublicacion = anioNumero;
         datos.Categoria = Categoria;
+        datos.Ubicacion = Ubicacion;
         datos.StockTotal = stock;
         datos.Edicion = Edicion;
         datos.NumeroVolumen = NumeroVolumen;
@@ -227,6 +232,7 @@ public partial class CatalogoViewModel : ObservableObject
         Editorial = datos.Editorial ?? string.Empty;
         Anio = datos.AnioPublicacion?.ToString() ?? string.Empty;
         Categoria = datos.Categoria ?? string.Empty;
+        Ubicacion = datos.Ubicacion ?? string.Empty;
         StockTotal = datos.StockTotal.ToString();
         Edicion = datos.Edicion ?? string.Empty;
         NumeroVolumen = datos.NumeroVolumen ?? string.Empty;

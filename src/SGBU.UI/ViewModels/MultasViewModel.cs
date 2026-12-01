@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SGBU.Domain.Entidades;
 using SGBU.Domain.Excepciones;
 using SGBU.Domain.Repositorios;
 using SGBU.Services.Multas;
@@ -8,7 +9,7 @@ using SGBU.Services.Seguridad;
 
 namespace SGBU.UI.ViewModels;
 
-// Pantalla del administrador: multas pendientes y registro de pagos.
+// Pantalla del administrador: consulta de multas (por usuario, estado y fecha) y registro de pagos.
 public partial class MultasViewModel : ObservableObject
 {
     private readonly ServicioMultas servicio;
@@ -16,6 +17,15 @@ public partial class MultasViewModel : ObservableObject
 
     [ObservableProperty]
     private string textoBuscar = string.Empty;
+
+    [ObservableProperty]
+    private Opcion? estadoSeleccionado;
+
+    [ObservableProperty]
+    private DateTime? desde;
+
+    [ObservableProperty]
+    private DateTime? hasta;
 
     [ObservableProperty]
     private MultaDetalle? multaSeleccionada;
@@ -30,8 +40,17 @@ public partial class MultasViewModel : ObservableObject
     {
         this.servicio = servicio;
         this.sesion = sesion;
+
+        Estados = new List<Opcion>();
+        Estados.Add(new Opcion("Pendiente", Textos.Texto("T_Pendientes")));
+        Estados.Add(new Opcion("Pagada", Textos.Texto("T_Pagadas")));
+        Estados.Add(new Opcion(string.Empty, Textos.Texto("T_Todas")));
+        EstadoSeleccionado = Estados[0];
+
         BuscarCommand.Execute(null);
     }
+
+    public List<Opcion> Estados { get; }
 
     public ObservableCollection<MultaDetalle> Multas { get; } = new ObservableCollection<MultaDetalle>();
 
@@ -40,14 +59,29 @@ public partial class MultasViewModel : ObservableObject
     {
         try
         {
-            IReadOnlyList<MultaDetalle> lista = await servicio.ListarPendientesAsync(sesion, TextoBuscar);
+            // "Todas" no filtra por estado (null).
+            EstadoMulta? estado = null;
+            if (EstadoSeleccionado != null && EstadoSeleccionado.Valor == "Pendiente")
+            {
+                estado = EstadoMulta.Pendiente;
+            }
+            else if (EstadoSeleccionado != null && EstadoSeleccionado.Valor == "Pagada")
+            {
+                estado = EstadoMulta.Pagada;
+            }
+
+            IReadOnlyList<MultaDetalle> lista = await servicio.BuscarAsync(sesion, TextoBuscar, estado, Desde, Hasta);
             Multas.Clear();
             foreach (MultaDetalle multa in lista)
             {
                 Multas.Add(multa);
             }
 
-            Total = "Total pendiente: ₡" + ServicioMultas.Total(lista).ToString("N0") + " (" + lista.Count + " multas)";
+            Total = "Total: ₡" + ServicioMultas.Total(lista).ToString("N0") + " (" + lista.Count + " multas)";
+        }
+        catch (ExcepcionDominio ex)
+        {
+            Mensaje = ex.Message;
         }
         catch (Exception)
         {

@@ -29,12 +29,13 @@
     <DataGrid Grid.Row="1" Grid.Column="0" ItemsSource="{Binding Materiales}" SelectedItem="{Binding MaterialSeleccionado}"
               AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
       <DataGrid.Columns>
-        <DataGridTextColumn Header="{StaticResource T_ColIsbn}" Binding="{Binding Isbn}" Width="110" />
-        <DataGridTextColumn Header="{StaticResource T_ColTitulo}" Binding="{Binding Titulo}" Width="*" />
-        <DataGridTextColumn Header="{StaticResource T_ColAutor}" Binding="{Binding Autor}" Width="*" />
-        <DataGridTextColumn Header="{StaticResource T_ColTipo}" Binding="{Binding Tipo}" Width="65" />
-        <DataGridTextColumn Header="{StaticResource T_ColDisponibles}" Binding="{Binding StockDisponible}" Width="80" />
-        <DataGridTextColumn Header="{StaticResource T_ColTotal}" Binding="{Binding StockTotal}" Width="50" />
+        <DataGridTextColumn Header="{StaticResource T_ColIsbn}" Binding="{Binding Isbn}" Width="100" />
+        <DataGridTextColumn Header="{StaticResource T_ColTitulo}" Binding="{Binding Titulo}" Width="3*" />
+        <DataGridTextColumn Header="{StaticResource T_ColAutor}" Binding="{Binding Autor}" Width="2*" />
+        <DataGridTextColumn Header="{StaticResource T_ColTipo}" Binding="{Binding Tipo}" Width="55" />
+        <DataGridTextColumn Header="{StaticResource T_ColUbicacion}" Binding="{Binding Ubicacion}" Width="95" />
+        <DataGridTextColumn Header="{StaticResource T_ColDisponibles}" Binding="{Binding StockDisponible}" Width="75" />
+        <DataGridTextColumn Header="{StaticResource T_ColTotal}" Binding="{Binding StockTotal}" Width="40" />
       </DataGrid.Columns>
     </DataGrid>
 
@@ -64,6 +65,8 @@
           <TextBox Text="{Binding Anio}" />
           <Label Content="{StaticResource T_Categoria}" />
           <TextBox Text="{Binding Categoria}" />
+          <Label Content="{StaticResource T_Ubicacion}" />
+          <TextBox Text="{Binding Ubicacion}" />
           <Label Content="{StaticResource T_Ejemplares}" />
           <TextBox Text="{Binding StockTotal}" />
 

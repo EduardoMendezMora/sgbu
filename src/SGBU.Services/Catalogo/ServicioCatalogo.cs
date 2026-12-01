@@ -73,21 +73,21 @@ public class ServicioCatalogo
         {
             material = new Libro(d.Id, d.Isbn, d.Titulo, d.Autor, d.StockTotal, disponible, d.Edicion)
             {
-                Editorial = d.Editorial, AnioPublicacion = d.AnioPublicacion, Categoria = d.Categoria, Activo = d.Activo,
+                Editorial = d.Editorial, AnioPublicacion = d.AnioPublicacion, Categoria = d.Categoria, Ubicacion = d.Ubicacion, Activo = d.Activo,
             };
         }
         else if (d.Tipo == TipoMaterial.Revista)
         {
             material = new Revista(d.Id, d.Isbn, d.Titulo, d.Autor, d.StockTotal, disponible, d.NumeroVolumen, d.Periodicidad)
             {
-                Editorial = d.Editorial, AnioPublicacion = d.AnioPublicacion, Categoria = d.Categoria, Activo = d.Activo,
+                Editorial = d.Editorial, AnioPublicacion = d.AnioPublicacion, Categoria = d.Categoria, Ubicacion = d.Ubicacion, Activo = d.Activo,
             };
         }
         else
         {
             material = new Tesis(d.Id, d.Isbn, d.Titulo, d.Autor, d.StockTotal, disponible, d.Universidad ?? string.Empty, d.GradoAcademico, d.Tutor)
             {
-                Editorial = d.Editorial, AnioPublicacion = d.AnioPublicacion, Categoria = d.Categoria, Activo = d.Activo,
+                Editorial = d.Editorial, AnioPublicacion = d.AnioPublicacion, Categoria = d.Categoria, Ubicacion = d.Ubicacion, Activo = d.Activo,
             };
         }
 

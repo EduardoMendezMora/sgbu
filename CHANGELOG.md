@@ -8,6 +8,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Importar materiales y usuarios desde XML (pantalla Reportes, solo administrador), con
   validación de estructura y de cada dato; si hay un error no se guarda nada.
 - Validación del año de publicación (entre 1450 y el año siguiente al actual).
+- Catálogo: ubicación de cada material y búsqueda por género (`007_ubicacion.sql`).
+- Alertas de préstamos vencidos y por vencer (hoy o en 2 días) en "Préstamos" y "Mis préstamos".
+- Multas: consulta por usuario, estado (pendiente, pagada o todas) y rango de fechas.
 
 ## [1.0.0] - 2026-11-21
 

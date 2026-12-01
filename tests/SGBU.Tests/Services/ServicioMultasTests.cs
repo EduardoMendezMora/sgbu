@@ -16,7 +16,7 @@ public class ServicioMultasTests
     {
         var (servicio, _) = Crear();
 
-        var multas = await servicio.ListarPendientesAsync(Admin, null);
+        var multas = await servicio.BuscarAsync(Admin, null, EstadoMulta.Pendiente, null, null);
 
         Assert.Equal(2, multas.Count);
         Assert.Equal(550m, ServicioMultas.Total(multas));
@@ -31,7 +31,7 @@ public class ServicioMultasTests
 
         Assert.Equal(["pagar 1"], fabrica.LlamadasProcedimientos);
         Assert.Equal(1, fabrica.Confirmaciones);
-        Assert.Single(await servicio.ListarPendientesAsync(Admin, null));
+        Assert.Single(await servicio.BuscarAsync(Admin, null, EstadoMulta.Pendiente, null, null));
     }
 
     [Fact]
@@ -57,11 +57,41 @@ public class ServicioMultasTests
     {
         var (servicio, _) = Crear();
 
-        await Assert.ThrowsAsync<OperacionNoPermitidaException>(() => servicio.ListarPendientesAsync(Maria, null));
+        await Assert.ThrowsAsync<OperacionNoPermitidaException>(() => servicio.BuscarAsync(Maria, null, null, null, null));
         await Assert.ThrowsAsync<OperacionNoPermitidaException>(() => servicio.PagarAsync(Maria, 1));
 
         var mias = await servicio.ListarMisMultasAsync(Maria);
         Assert.Equal(400m, Assert.Single(mias).Monto);
+    }
+
+    [Fact]
+    public async Task Buscar_PorEstado_SeparaPendientesYPagadas()
+    {
+        var (servicio, fabrica) = Crear();
+        fabrica.Multas.Add(new Multa(3, 9, 5, 1, 50m, EstadoMulta.Pagada, DateTime.Now, DateTime.Now));
+
+        Assert.Equal(3, (await servicio.BuscarAsync(Admin, null, null, null, null)).Count);
+        Assert.Equal("Pagada", Assert.Single(await servicio.BuscarAsync(Admin, null, EstadoMulta.Pagada, null, null)).Estado);
+    }
+
+    [Fact]
+    public async Task Buscar_PorFechas_SoloTraeLasDelRango()
+    {
+        var (servicio, fabrica) = Crear();
+        fabrica.Multas.Add(new Multa(3, 9, 5, 1, 50m, EstadoMulta.Pendiente, DateTime.Today.AddDays(-30), null));
+
+        var ultimaSemana = await servicio.BuscarAsync(Admin, null, null, DateTime.Today.AddDays(-7), DateTime.Today);
+
+        Assert.Equal(2, ultimaSemana.Count);
+        Assert.DoesNotContain(ultimaSemana, m => m.Id == 3);
+    }
+
+    [Fact]
+    public async Task Buscar_DesdeDespuesDeHasta_DaDatoInvalido()
+    {
+        var (servicio, _) = Crear();
+
+        await Assert.ThrowsAsync<DatoInvalidoException>(() => servicio.BuscarAsync(Admin, null, null, DateTime.Today, DateTime.Today.AddDays(-1)));
     }
 
     private static (ServicioMultas Servicio, FabricaFalsa Fabrica) Crear()
