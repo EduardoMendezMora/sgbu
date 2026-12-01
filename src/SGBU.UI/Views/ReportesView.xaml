@@ -27,7 +27,7 @@
     </StackPanel>
 
     <!-- Tabla del reporte: las columnas salen solas del DataTable -->
-    <DataGrid Grid.Row="1" ItemsSource="{Binding Datos}" AutoGenerateColumns="True" IsReadOnly="True" />
+    <DataGrid x:Name="tablaReporte" Grid.Row="1" ItemsSource="{Binding Datos}" AutoGenerateColumns="True" IsReadOnly="True" />
 
     <!-- Gráfico (solo para el Top 10) -->
     <lvc:CartesianChart Grid.Row="2" Height="220" Margin="0,8,0,0" Series="{Binding Series}" XAxes="{Binding EjeX}" YAxes="{Binding EjeY}"

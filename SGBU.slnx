@@ -8,5 +8,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/SGBU.Tests/SGBU.Tests.csproj" />
     <Project Path="tests/SGBU.Data.Tests/SGBU.Data.Tests.csproj" />
+    <Project Path="tests/SGBU.E2E.Tests/SGBU.E2E.Tests.csproj" />
   </Folder>
 </Solution>

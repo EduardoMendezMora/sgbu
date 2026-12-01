@@ -63,10 +63,27 @@ correr varias veces sin error. En Windows: `.\database\ejecutar.ps1`.
 
 | Proyecto | Qué prueba | Cuántas |
 |---|---|---|
-| `tests/SGBU.Tests` | Domain y Services, con repositorios falsos en memoria | 158 |
-| `tests/SGBU.Data.Tests` | Repositorios y stored procedures contra SQL Server (cada prueba en una transacción que se revierte) | 37 |
+| `tests/SGBU.Tests` | Domain y Services, con repositorios falsos en memoria; también revisa que los archivos de idioma no tengan claves repetidas | 212 |
+| `tests/SGBU.Data.Tests` | Repositorios y stored procedures contra SQL Server (cada prueba en una transacción que se revierte) | 44 |
+| `tests/SGBU.E2E.Tests` | **E2E**: abre `SGBU.UI.exe`, escribe y hace clic con FlaUI y revisa la pantalla en los flujos críticos: login (correcto, clave mala, menú por rol), préstamo y devolución a tiempo, préstamo rechazado por multa, devolución atrasada que genera multa, reporte Top 10 | 7 |
 | `database/pruebas/verificar_restricciones.sql` | Restricciones de las tablas y procedimientos, en SQL | 27 |
-| `tools/SGBU.Capturas` | Abre la aplicación con FlaUI, inicia sesión y recorre las pantallas (prueba E2E) | 18 capturas |
+| `tools/SGBU.Capturas` | Abre la aplicación con FlaUI y toma una foto de cada pantalla (para los manuales) | 19 capturas |
+
+**Por qué FlaUI y no Playwright:** Playwright automatiza navegadores (páginas web) y SGBU es una
+aplicación de escritorio WPF. FlaUI hace lo mismo para Windows: usa *UI Automation*, la
+tecnología de accesibilidad de Windows, para encontrar cada control por su `x:Name`, escribir,
+pulsar botones y leer textos.
+
+Para correr las E2E en Windows (con la base creada):
+
+```powershell
+dotnet publish src/SGBU.UI -c Release -r win-x64 --self-contained true -o publicar
+$env:SGBU_APP = "$PWD\publicar\SGBU.UI.exe"
+.\database\ejecutar.ps1 -Reiniciar
+dotnet test tests/SGBU.E2E.Tests
+```
+
+Sin `SGBU_APP` se marcan como omitidas. En GitHub Actions corren en el flujo *Capturas*.
 
 ## Integración continua (GitHub Actions)
 
