@@ -17,7 +17,8 @@ using UIA3Automation automatizacion = new UIA3Automation();
 try
 {
     // 1. Login vacío y con error
-    Window login = app.GetMainWindow(automatizacion, TimeSpan.FromSeconds(60));
+    // La primera vez la aplicación crea la base (ventana "Preparando..."): se espera el login.
+    Window login = EsperarVentana("Iniciar sesión", 120);
     Foto(login, "01_login.png");
 
     Entrar(login, "admin@sgbu.ac.cr", "clave-mala");
@@ -160,11 +161,11 @@ void ElegirMenu(Window ventana, string opcion)
     menu.FindFirstDescendant(cf => cf.ByName(opcion)).AsListBoxItem().Select();
 }
 
-Window EsperarVentana(string parteDelTitulo)
+Window EsperarVentana(string parteDelTitulo, int segundos = 30)
 {
     Window ventana = Retry.WhileNull(
         () => app.GetAllTopLevelWindows(automatizacion).FirstOrDefault(w => w.Title.Contains(parteDelTitulo) && w.IsAvailable),
-        TimeSpan.FromSeconds(30)).Result;
+        TimeSpan.FromSeconds(segundos)).Result;
 
     if (ventana == null)
     {

@@ -1,0 +1,16 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+
+  <!-- Arma SGBU-Setup.exe: UN solo instalador que primero instala SQL Server Express LocalDB
+       (si la computadora no lo tiene) y después SGBU-Instalador.msi.
+       Se compila en GitHub Actions después de armar el .msi y de descargar SqlLocalDB.msi
+       de Microsoft a esta carpeta (ese archivo no se sube al repositorio: pesa 63 MB). -->
+  <PropertyGroup>
+    <OutputType>Bundle</OutputType>
+    <OutputName>SGBU-Setup</OutputName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Bal.wixext" Version="5.0.2" />
+  </ItemGroup>
+
+</Project>

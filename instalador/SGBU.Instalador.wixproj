@@ -5,6 +5,12 @@
   <PropertyGroup>
     <OutputName>SGBU-Instalador</OutputName>
     <Platform>x64</Platform>
+    <!-- Solo Package.wxs: la carpeta Setup es otro proyecto (SGBU-Setup.exe). -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Package.wxs" />
+  </ItemGroup>
 
 </Project>

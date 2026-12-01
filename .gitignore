@@ -26,3 +26,7 @@ appsettings.Local.json
 # Sistema
 Thumbs.db
 .DS_Store
+
+# Instalador: LocalDB se descarga de Microsoft al armar SGBU-Setup.exe (no se sube)
+instalador/Setup/SqlLocalDB.msi
+instalador/salida/
