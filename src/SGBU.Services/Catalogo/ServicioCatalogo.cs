@@ -65,7 +65,8 @@ public class ServicioCatalogo
 
     // Crea un Libro, una Revista o una Tesis según el tipo elegido.
     // Los constructores de Domain validan los datos (ISBN, stock, campos obligatorios).
-    private static Material CrearMaterial(FormularioMaterial d, int disponible)
+    // También lo usa la importación XML (por eso es internal y no private).
+    internal static Material CrearMaterial(FormularioMaterial d, int disponible)
     {
         Material material;
         if (d.Tipo == TipoMaterial.Libro)

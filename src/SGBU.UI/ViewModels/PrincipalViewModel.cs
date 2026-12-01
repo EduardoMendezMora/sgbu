@@ -72,7 +72,7 @@ public partial class PrincipalViewModel : ObservableObject
                 VistaActual = new MultasViewModel(servicios.Multas, Sesion);
                 break;
             case Permiso.VerReportes:
-                VistaActual = new ReportesViewModel(servicios.Reportes, Sesion, ventanas);
+                VistaActual = new ReportesViewModel(servicios.Reportes, servicios.Importacion, Sesion, ventanas);
                 break;
             case Permiso.VerAuditoria:
                 VistaActual = new AuditoriaViewModel(servicios.Auditoria, Sesion);

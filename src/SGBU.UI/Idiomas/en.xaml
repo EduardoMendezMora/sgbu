@@ -82,6 +82,7 @@
   <sys:String x:Key="T_ExportarPdf">Export to PDF</sys:String>
   <sys:String x:Key="T_ExportarExcel">Export to Excel</sys:String>
   <sys:String x:Key="T_RespaldoXml">XML backup</sys:String>
+  <sys:String x:Key="T_ImportarXml">Import XML</sys:String>
   <sys:String x:Key="T_AuditoriaBuscar">Action or user:</sys:String>
   <sys:String x:Key="T_Desde">From:</sys:String>
   <sys:String x:Key="T_Hasta">To:</sys:String>

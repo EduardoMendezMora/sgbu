@@ -22,6 +22,8 @@
       <Button Content="{StaticResource T_ExportarExcel}" Command="{Binding ExportarExcelCommand}" Margin="10,0,0,0" Padding="10,0" />
       <Button Content="{StaticResource T_RespaldoXml}" Command="{Binding RespaldarCommand}" Margin="30,0,0,0" Padding="10,0"
               Visibility="{Binding PuedeRespaldar, Converter={StaticResource Visible}}" />
+      <Button x:Name="btnImportar" Content="{StaticResource T_ImportarXml}" Command="{Binding ImportarCommand}" Margin="10,0,0,0" Padding="10,0"
+              Visibility="{Binding PuedeRespaldar, Converter={StaticResource Visible}}" />
     </StackPanel>
 
     <!-- Tabla del reporte: las columnas salen solas del DataTable -->

@@ -96,6 +96,31 @@ Excel** guardan el reporte en un archivo.
 **Respaldo XML** (solo administrador) guarda materiales, usuarios (sin contraseñas) y préstamos
 en un archivo XML.
 
+**Importar XML** (solo administrador) carga materiales y usuarios desde un archivo XML con el
+mismo formato del respaldo:
+
+- Primero se revisa **todo** el archivo (ISBN-13, tipo, stock, año, email, DNI, teléfono y rol).
+  Si hay un solo error, **no se guarda nada** y la pantalla muestra en qué material o usuario está.
+- Lo que ya existe (mismo ISBN o mismo carné) no se modifica ni se duplica.
+- Los usuarios nuevos quedan **inactivos** y con una contraseña al azar, porque el respaldo no
+  trae contraseñas. Para habilitarlos, edítelos en **Usuarios**: escriba una contraseña y marque
+  *Activo*.
+
+Ejemplo mínimo de archivo:
+
+```xml
+<SGBU>
+  <Material>
+    <Tipo>Libro</Tipo><Isbn>9780201633610</Isbn><Titulo>Design Patterns</Titulo>
+    <Autor>Gamma</Autor><AnioPublicacion>1994</AnioPublicacion><StockTotal>4</StockTotal>
+  </Material>
+  <Usuario>
+    <Carne>EST-3001</Carne><Dni>111110111</Dni><Nombre>Sofía</Nombre><Apellidos>Arias</Apellidos>
+    <Email>sofia@estudiante.ac.cr</Email><Telefono>7000-3001</Telefono><Rol>Estudiante</Rol>
+  </Usuario>
+</SGBU>
+```
+
 ## 9. Auditoría (administrador)
 
 Muestra quién hizo qué y cuándo. Se puede filtrar por acción o usuario y por fechas.

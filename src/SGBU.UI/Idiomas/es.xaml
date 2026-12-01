@@ -82,6 +82,7 @@
   <sys:String x:Key="T_ExportarPdf">Exportar a PDF</sys:String>
   <sys:String x:Key="T_ExportarExcel">Exportar a Excel</sys:String>
   <sys:String x:Key="T_RespaldoXml">Respaldo XML</sys:String>
+  <sys:String x:Key="T_ImportarXml">Importar XML</sys:String>
   <sys:String x:Key="T_AuditoriaBuscar">Acción o usuario:</sys:String>
   <sys:String x:Key="T_Desde">Desde:</sys:String>
   <sys:String x:Key="T_Hasta">Hasta:</sys:String>

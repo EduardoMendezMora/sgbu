@@ -12,6 +12,10 @@ namespace SGBU.Domain.Entidades;
 /// </summary>
 public abstract class Material
 {
+    public const int AnioMinimo = 1450;
+
+    private short? anioPublicacion;
+
     protected Material(int id, string isbn, string titulo, string autor, int stockTotal, int stockDisponible)
     {
         if (stockTotal < 0 || stockDisponible < 0 || stockDisponible > stockTotal)
@@ -40,7 +44,24 @@ public abstract class Material
 
     public string? Editorial { get; init; }
 
-    public short? AnioPublicacion { get; init; }
+    /// <summary>Año de publicación (opcional). Entre 1450 (imprenta) y el año siguiente al actual.</summary>
+    public short? AnioPublicacion
+    {
+        get
+        {
+            return anioPublicacion;
+        }
+
+        init
+        {
+            if (value != null && (value < AnioMinimo || value > DateTime.Today.Year + 1))
+            {
+                throw new DatoInvalidoException("El año de publicación debe estar entre " + AnioMinimo + " y " + (DateTime.Today.Year + 1) + ".");
+            }
+
+            anioPublicacion = value;
+        }
+    }
 
     public string? Categoria { get; init; }
 

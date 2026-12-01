@@ -5,6 +5,7 @@ using LiveChartsCore;
 using LiveChartsCore.SkiaSharpView;
 using SGBU.Domain.Excepciones;
 using SGBU.Services.Reportes;
+using SGBU.Services.Respaldo;
 using SGBU.Services.Seguridad;
 using SGBU.UI.Navegacion;
 
@@ -13,6 +14,7 @@ namespace SGBU.UI.ViewModels;
 public partial class ReportesViewModel : ObservableObject
 {
     private readonly ServicioReportes servicio;
+    private readonly ServicioImportacion importacion;
     private readonly Sesion sesion;
     private readonly IServicioVentanas ventanas;
     private DataTable? tablaActual;
@@ -38,9 +40,10 @@ public partial class ReportesViewModel : ObservableObject
     [ObservableProperty]
     private string mensaje = string.Empty;
 
-    public ReportesViewModel(ServicioReportes servicio, Sesion sesion, IServicioVentanas ventanas)
+    public ReportesViewModel(ServicioReportes servicio, ServicioImportacion importacion, Sesion sesion, IServicioVentanas ventanas)
     {
         this.servicio = servicio;
+        this.importacion = importacion;
         this.sesion = sesion;
         this.ventanas = ventanas;
         PuedeRespaldar = sesion.Puede(Permiso.Configurar);
@@ -128,6 +131,43 @@ public partial class ReportesViewModel : ObservableObject
         catch (Exception)
         {
             Mensaje = "No se pudo guardar el respaldo.";
+        }
+    }
+
+    [RelayCommand]
+    private async Task Importar()
+    {
+        string? ruta = ventanas.PedirRutaParaAbrir("Archivo XML (*.xml)|*.xml");
+        if (ruta == null)
+        {
+            return;
+        }
+
+        try
+        {
+            ResultadoImportacion resultado = await importacion.ImportarXmlAsync(sesion, ruta);
+
+            // Se muestra el resumen y, si hubo errores, los primeros 10.
+            string texto = resultado.Resumen();
+            for (int i = 0; i < resultado.Errores.Count && i < 10; i++)
+            {
+                texto += Environment.NewLine + "• " + resultado.Errores[i];
+            }
+
+            if (resultado.Errores.Count > 10)
+            {
+                texto += Environment.NewLine + "… y " + (resultado.Errores.Count - 10) + " errores más.";
+            }
+
+            Mensaje = texto;
+        }
+        catch (ExcepcionDominio ex)
+        {
+            Mensaje = ex.Message;
+        }
+        catch (Exception)
+        {
+            Mensaje = "No se pudo importar el archivo.";
         }
     }
 
