@@ -10,8 +10,8 @@ Sistema de Gestión de Biblioteca Universitaria. Proyecto Programado de Programa
 
 ## Instalar (sin Visual Studio)
 
-1. Descargue `SGBU-Instalador.msi` de la versión **última** del repositorio (pestaña *Releases* en GitHub) y ejecútelo.
-2. Cree la base de datos una vez. Necesita SQL Server Express LocalDB (`winget install Microsoft.SQLServer.2022.Express` o el instalador de LocalDB) y sqlcmd (`winget install Microsoft.Sqlcmd`). En PowerShell:
+1. Descargue `SGBU-Instalador.msi` de la versión **ultima** del repositorio (así, sin tilde; pestaña *Releases* en GitHub) y ejecútelo.
+2. Cree la base de datos una vez. Necesita SQL Server Express LocalDB (`SqlLocalDB.msi`, ver *Solución de problemas*; ojo: `winget install Microsoft.SQLServer.2022.Express` instala Express pero **no** LocalDB) y sqlcmd (`winget install Microsoft.Sqlcmd`). En PowerShell:
    ```powershell
    powershell -ExecutionPolicy Bypass -File "C:\Program Files\SGBU\database\ejecutar.ps1"
    ```
@@ -27,8 +27,8 @@ cd sgbu
 git checkout develop
 
 # 1. Crear la base con los datos de prueba (una sola vez; se puede repetir sin problema)
-.\database\ejecutar.ps1
-# .\database\ejecutar.ps1 -Servidor localhost
+.\database\ejecutar.ps1                       # con LocalDB
+# .\database\ejecutar.ps1 -Servidor localhost # si instaló SQL Server 2022 Developer
 
 # 2. Abrir la aplicación
 dotnet run --project src/SGBU.UI
@@ -48,9 +48,9 @@ Con `EST-1001` se entra como estudiante y el menú muestra menos opciones. Los d
 ### Pruebas
 
 ```powershell
-dotnet test tests/SGBU.Tests
+dotnet test tests/SGBU.Tests          # unitarias, no necesitan base
 $env:SGBU_CONN = "Server=(localdb)\MSSQLLocalDB;Database=SGBU;Integrated Security=True;TrustServerCertificate=True"
-dotnet test tests/SGBU.Data.Tests
+dotnet test tests/SGBU.Data.Tests     # integración contra la base (sin SGBU_CONN se omiten)
 ```
 
 ## Estructura
