@@ -2,6 +2,16 @@
 
 SGBU — Sistema de Gestión de Biblioteca Universitaria. Grupo 3, Programación IV.
 
+## 0. Instalación
+
+1. Descargue **SGBU-Setup.exe** (versión *ultima* en la pestaña *Releases* del repositorio).
+2. Ejecútelo y pulse **Instalar**. Si Windows pregunta si permite cambios, responda **Sí**: el
+   instalador agrega SQL Server Express LocalDB (la base de datos) y el programa SGBU.
+3. Abra **SGBU - Biblioteca Universitaria** desde el menú Inicio. La primera vez verá
+   *"Preparando la base de datos…"* unos segundos: el programa crea la base solo.
+
+Para desinstalar: *Configuración de Windows → Aplicaciones → SGBU → Desinstalar*.
+
 ## 1. Iniciar sesión
 
 Escriba su **email o su carné** y su **contraseña**, y pulse **Ingresar** (o Enter).

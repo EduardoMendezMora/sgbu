@@ -24,8 +24,9 @@ public sealed class AppSgbu : IDisposable
     {
         DejarPreferenciasPorDefecto();
         app = Application.Launch(Environment.GetEnvironmentVariable("SGBU_APP")!);
-        Ventana = app.GetMainWindow(automatizacion, TimeSpan.FromSeconds(60))
-            ?? throw new InvalidOperationException("La aplicación no abrió su ventana.");
+
+        // La primera vez la aplicación crea la base (ventana "Preparando..."): se espera el login.
+        Ventana = EsperarVentana("Iniciar sesión", TimeSpan.FromSeconds(120));
     }
 
     // La ventana que está abierta ahora (login o principal).
@@ -41,10 +42,7 @@ public sealed class AppSgbu : IDisposable
     // Espera a que se abra la ventana principal (su título dice "Biblioteca Universitaria").
     public void EsperarVentanaPrincipal()
     {
-        Window? principal = Retry.WhileNull(
-            () => app.GetAllTopLevelWindows(automatizacion).FirstOrDefault(w => w.Title.Contains("Biblioteca Universitaria") && w.IsAvailable),
-            Espera).Result;
-        Ventana = principal ?? throw new InvalidOperationException("No se abrió la ventana principal.");
+        Ventana = EsperarVentana("Biblioteca Universitaria", Espera);
     }
 
     public List<string> OpcionesDelMenu()
@@ -140,6 +138,14 @@ public sealed class AppSgbu : IDisposable
         File.WriteAllText(
             Path.Combine(carpeta, "configuracion.json"),
             "{ \"Tema\": \"Claro\", \"Idioma\": \"es\", \"TamanoLetra\": 12, \"CadenaConexion\": \"\", \"RespaldoAutomatico\": false }");
+    }
+
+    private Window EsperarVentana(string parteDelTitulo, TimeSpan tiempo)
+    {
+        Window? ventana = Retry.WhileNull(
+            () => app.GetAllTopLevelWindows(automatizacion).FirstOrDefault(w => w.Title.Contains(parteDelTitulo) && w.IsAvailable),
+            tiempo).Result;
+        return ventana ?? throw new InvalidOperationException("No apareció la ventana: " + parteDelTitulo);
     }
 
     private AutomationElement Buscar(string nombre)

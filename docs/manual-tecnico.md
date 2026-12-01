@@ -41,6 +41,12 @@ SGBU.UI  ──►  SGBU.Services  ──►  SGBU.Domain  ◄──  SGBU.Data
   `DataSet.ReadXml`, se convierte cada fila en un objeto de Domain (los constructores validan) y
   solo si no hubo ningún error se guarda todo en una transacción. Así un archivo con un dato malo
   no deja la base a medias. Se compara por ISBN y por carné para no duplicar.
+- **Instalación sin pasos manuales** (el enunciado pide "configuración automática de dependencias y
+  conexión inicial"): `SGBU-Setup.exe` (WiX Burn, `instalador/Setup`) instala SQL Server Express
+  LocalDB y luego `SGBU-Instalador.msi`. Al abrir, `PreparadorBaseDeDatos` (en Data) crea la base:
+  los scripts de `database/` van dentro de `SGBU.Data.dll`, se cortan en cada `GO` y se ejecutan.
+  `Parametros.VersionBase` guarda el número del último script aplicado; si el programa trae uno
+  más nuevo, vuelve a correrlos (son idempotentes). Cada script nuevo debe actualizar `VersionBase`.
 - **Dos lugares para la configuración:** lo que es de cada computadora (tema, idioma, letra,
   conexión, respaldo automático) va en `%AppData%\SGBU\configuracion.json`; lo que vale para toda
   la biblioteca (multa por día, tope, límites por rol) va en la base (`Parametros` y `Roles`),

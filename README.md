@@ -8,14 +8,15 @@ Sistema de Gestión de Biblioteca Universitaria. Proyecto Programado de Programa
 - Visual Studio 2026 con la carga "Desarrollo de escritorio de .NET" (incluye .NET 10) y, en "Componentes individuales", **SQL Server Express LocalDB**.
 - Opcional: SQL Server 2022 Developer y SSMS. Si no, alcanza con LocalDB.
 
-## Instalar (sin Visual Studio)
+## Instalar
 
-1. Descargue `SGBU-Instalador.msi` de la versión **ultima** del repositorio (así, sin tilde; pestaña *Releases* en GitHub) y ejecútelo.
-2. Cree la base de datos una vez. Necesita SQL Server Express LocalDB (`SqlLocalDB.msi`, ver *Solución de problemas*; ojo: `winget install Microsoft.SQLServer.2022.Express` instala Express pero **no** LocalDB) y sqlcmd (`winget install Microsoft.Sqlcmd`). En PowerShell:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File "C:\Program Files\SGBU\database\ejecutar.ps1"
-   ```
-3. Abra **SGBU - Biblioteca Universitaria** desde el menú Inicio.
+1. Descargue **`SGBU-Setup.exe`** de la versión **ultima** del repositorio (así, sin tilde; pestaña *Releases* en GitHub).
+2. Ejecútelo y pulse **Instalar**. Instala dos cosas:
+   - **SQL Server Express LocalDB**, la base de datos de Microsoft (si la computadora ya lo tiene, lo salta). Al instalar se aceptan los [términos de licencia de Microsoft SQL Server Express](https://www.microsoft.com/es-es/sql-server/sql-server-downloads).
+   - **SGBU**, en *Archivos de programa\SGBU*, con acceso en el menú Inicio.
+3. Abra **SGBU - Biblioteca Universitaria** desde el menú Inicio. La primera vez aparece *"Preparando la base de datos…"*: el programa crea la base y los datos de prueba solo. Luego entre con `admin@sgbu.ac.cr` / `Sgbu2026!`.
+
+No hace falta .NET (va incluido) ni correr scripts. `SGBU-Instalador.msi` es solo la aplicación, para una computadora que ya tiene LocalDB.
 
 ## Cómo probarlo en Windows
 
@@ -114,6 +115,11 @@ en las siguientes carpetas y archivos:
 
 ## Solución de problemas frecuentes
 
+- **"No se pudo crear o abrir la base de datos" al abrir SGBU:** falta LocalDB. Instale con
+  `SGBU-Setup.exe` (no con el `.msi` solo), o configure otra conexión en Configuración.
+
+Lo siguiente solo hace falta si se instaló **sin** `SGBU-Setup.exe` o si quiere crear la base a mano:
+
 - **LocalDB no instalado:** Si el comando `sqllocaldb` no se reconoce, instalar `SqlLocalDB.msi` de SQL Server Express desde PowerShell como administrador.
 
 - **sqlcmd no instalado:** Ejecutar el siguiente comando en PowerShell:
@@ -132,7 +138,7 @@ en las siguientes carpetas y archivos:
 
 - Si existe un error de conexión, comprobar que SQL Server o LocalDB esté disponible.
 
-- Si no se puede iniciar sesión, verificar que se hayan ejecutado los scripts de creación de la base de datos y que las credenciales sean correctas.
+- Si no se puede iniciar sesión, verificar que las credenciales sean correctas (`admin@sgbu.ac.cr` / `Sgbu2026!`).
 
 - Si las pruebas de integración se omiten, revisar la configuración de la variable `SGBU_CONN`.
 

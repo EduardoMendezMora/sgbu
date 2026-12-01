@@ -1,0 +1,27 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal">
+  <!-- Instalador "todo en uno". El usuario solo da Instalar:
+       1. SQL Server Express LocalDB (la base de datos). Si ya está instalado, Windows lo salta.
+          Queda instalado aunque se desinstale SGBU (Permanent), porque otros programas lo pueden usar.
+       2. SGBU (el .msi de siempre).
+       La base SGBU la crea la aplicación sola la primera vez que se abre. -->
+  <Bundle Name="SGBU - Biblioteca Universitaria"
+          Manufacturer="Grupo 3 - Programación IV"
+          Version="1.0.0.0"
+          UpgradeCode="5428C8AB-8F37-44D6-9A58-FE940383673C">
+
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense"
+                                              LicenseUrl="https://github.com/EduardoMendezMora/sgbu#instalar" />
+    </BootstrapperApplication>
+
+    <Chain>
+      <MsiPackage Id="LocalDB" SourceFile="SqlLocalDB.msi" Permanent="yes" Vital="yes">
+        <!-- LocalDB pide aceptar su licencia; la pantalla del instalador muestra el enlace. -->
+        <MsiProperty Name="IACCEPTSQLLOCALDBLICENSETERMS" Value="YES" />
+      </MsiPackage>
+
+      <MsiPackage Id="SGBU" SourceFile="..\salida\SGBU-Instalador.msi" Vital="yes" />
+    </Chain>
+  </Bundle>
+</Wix>

@@ -104,6 +104,8 @@
   <sys:String x:Key="T_Claro">Claro</sys:String>
   <sys:String x:Key="T_Oscuro">Oscuro</sys:String>
   <sys:String x:Key="T_Aplicar">Guardar y aplicar</sys:String>
+  <sys:String x:Key="T_PreparandoBase">Preparando la base de datos… La primera vez puede tardar unos segundos.</sys:String>
+  <sys:String x:Key="T_ErrorBase">No se pudo crear o abrir la base de datos. Revise que SQL Server LocalDB esté instalado (lo instala SGBU-Setup.exe) o la conexión en Configuración.</sys:String>
   <sys:String x:Key="T_LetraLabel">Tamaño de letra:</sys:String>
   <sys:String x:Key="T_LetraNormal">Normal</sys:String>
   <sys:String x:Key="T_LetraGrande">Grande</sys:String>

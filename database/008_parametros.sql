@@ -30,3 +30,12 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Parametros WHERE Clave = N'MultaPorDia')
 IF NOT EXISTS (SELECT 1 FROM dbo.Parametros WHERE Clave = N'TopeMulta')
     INSERT dbo.Parametros (Clave, Valor) VALUES (N'TopeMulta', 2000);
 GO
+
+/* Versión de la base = número del último script aplicado. La aplicación la compara con sus
+   scripts al iniciar (PreparadorBaseDeDatos): si es menor, vuelve a correrlos.
+   REGLA: cada script nuevo (009, 010...) termina actualizando este valor a su número. */
+IF EXISTS (SELECT 1 FROM dbo.Parametros WHERE Clave = N'VersionBase')
+    UPDATE dbo.Parametros SET Valor = 8 WHERE Clave = N'VersionBase' AND Valor < 8;
+ELSE
+    INSERT dbo.Parametros (Clave, Valor) VALUES (N'VersionBase', 8);
+GO
