@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- UI: aplicación WPF con MVVM. Es la única capa que une todas las demás. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- LiveCharts trae dependencias marcadas para .NET Framework que funcionan bien en .NET 10. -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.5" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
+  </ItemGroup>
+
+  <!-- appsettings.json se copia junto al .exe. appsettings.Local.json no se sube a git. -->
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="appsettings.Local.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('appsettings.Local.json')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SGBU.Domain\SGBU.Domain.csproj" />
+    <ProjectReference Include="..\SGBU.Services\SGBU.Services.csproj" />
+    <ProjectReference Include="..\SGBU.Data\SGBU.Data.csproj" />
+  </ItemGroup>
+
+</Project>

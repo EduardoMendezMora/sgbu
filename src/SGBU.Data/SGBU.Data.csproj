@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Data: repositorios ADO.NET contra SQL Server. Implementa las interfaces de Domain. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SGBU.Domain\SGBU.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+  </ItemGroup>
+
+  <!-- Los scripts de database/ van DENTRO de SGBU.Data.dll, para que la aplicación pueda
+       crear la base sola la primera vez (ver PreparadorBaseDeDatos). -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\database\0*.sql" LogicalName="Scripts.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

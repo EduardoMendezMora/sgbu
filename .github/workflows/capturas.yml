@@ -1,0 +1,101 @@
+name: Capturas
+
+# Abre la aplicación en Windows, toma fotos de las pantallas y las guarda en la rama
+# "capturas" (carpeta = nombre de la rama). También arma el instalador MSI; en develop lo
+# publica en la versión "ultima" del repositorio para descargarlo.
+on:
+  push:
+    branches: [develop, 'feature/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capturas:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # No hay paso "crear la base": la aplicación la crea sola al abrirse (así se prueba).
+      # --self-contained: incluye .NET, así la computadora no necesita instalarlo aparte.
+      - name: Publicar la aplicación
+        run: dotnet publish src/SGBU.UI -c Release -r win-x64 --self-contained true -o publicar
+
+      - name: Tomar capturas
+        run: dotnet run --project tools/SGBU.Capturas -c Release -- "${{ github.workspace }}\publicar\SGBU.UI.exe" "${{ github.workspace }}\capturas"
+
+      - name: Armar el instalador MSI
+        run: dotnet build instalador/SGBU.Instalador.wixproj -c Release -o instalador/salida
+
+      # SqlLocalDB.msi se baja del sitio de Microsoft con su instalador oficial de SQL Server Express.
+      - name: Descargar SQL Server Express LocalDB
+        shell: pwsh
+        run: |
+          $t = "$env:RUNNER_TEMP\localdb"
+          New-Item -ItemType Directory -Force $t | Out-Null
+          Invoke-WebRequest "https://download.microsoft.com/download/29654887-7cde-4397-bba3-d7f087970845/SQL2022-SSEI-Expr.exe" -OutFile "$t\ssei.exe"
+          Start-Process "$t\ssei.exe" -ArgumentList "/ACTION=Download /MEDIAPATH=$t /MEDIATYPE=LocalDB /QUIET" -Wait
+          $msi = Get-ChildItem $t -Recurse -Filter SqlLocalDB.msi | Select-Object -First 1
+          if (-not $msi) { throw "No se descargó SqlLocalDB.msi" }
+          Copy-Item $msi.FullName instalador\Setup\SqlLocalDB.msi
+
+      - name: Armar SGBU-Setup.exe (LocalDB + SGBU)
+        run: dotnet build instalador/Setup/SGBU.Setup.wixproj -c Release -o instalador/salida
+
+      # Se instala como lo haría un usuario (sin ventanas) y se borra la base, para comprobar
+      # que la aplicación instalada la crea sola.
+      - name: Probar el instalador
+        shell: pwsh
+        run: |
+          $p = Start-Process instalador\salida\SGBU-Setup.exe -ArgumentList "/quiet", "/norestart", "/log", "$env:RUNNER_TEMP\setup.log" -Wait -PassThru
+          if ($p.ExitCode -ne 0 -and $p.ExitCode -ne 3010) { Get-Content "$env:RUNNER_TEMP\setup*.log" -Tail 60; throw "El instalador terminó con código $($p.ExitCode)" }
+          if (-not (Test-Path "C:\Program Files\SGBU\SGBU.UI.exe")) { throw "No quedó instalado SGBU.UI.exe" }
+          sqlcmd -S "(localdb)\MSSQLLocalDB" -E -C -Q "IF DB_ID(N'SGBU') IS NOT NULL BEGIN ALTER DATABASE SGBU SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE SGBU; END"
+
+      # Pruebas E2E sobre la aplicación INSTALADA: Login, Préstamos, Devoluciones y Reportes.
+      - name: Pruebas E2E (Login, Préstamos, Devoluciones, Reportes)
+        shell: pwsh
+        env:
+          SGBU_APP: C:\Program Files\SGBU\SGBU.UI.exe
+        run: dotnet test tests/SGBU.E2E.Tests -c Release --logger "console;verbosity=normal"
+
+      - name: Guardar los instaladores para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: SGBU-Instalador
+          path: |
+            instalador/salida/SGBU-Setup.exe
+            instalador/salida/SGBU-Instalador.msi
+
+      - name: Publicar los instaladores en la versión "ultima" (solo develop)
+        if: github.ref_name == 'develop'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ultima --yes --cleanup-tag 2>$null
+          gh release create ultima instalador/salida/SGBU-Setup.exe instalador/salida/SGBU-Instalador.msi --prerelease --target ${{ github.sha }} --title "SGBU - última versión de develop" --notes "Descargue SGBU-Setup.exe e instálelo: incluye SQL Server Express LocalDB y crea la base sola al abrir el programa la primera vez. Usuario: admin@sgbu.ac.cr / Sgbu2026!. (SGBU-Instalador.msi es solo la aplicación, para computadoras que ya tienen LocalDB.) Commit ${{ github.sha }}."
+
+      - name: Subir capturas a la rama "capturas"
+        if: always()
+        shell: pwsh
+        run: |
+          $rama = "${{ github.ref_name }}" -replace '/', '-'
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git fetch origin capturas 2>$null
+          if ($LASTEXITCODE -eq 0) { git worktree add salida origin/capturas } else { git worktree add --detach salida; Push-Location salida; git checkout --orphan capturas; git rm -rf . -q; Pop-Location }
+          New-Item -ItemType Directory -Force "salida\$rama" | Out-Null
+          Remove-Item "salida\$rama\*" -ErrorAction SilentlyContinue
+          Copy-Item capturas\*.png "salida\$rama\" -ErrorAction SilentlyContinue
+          Push-Location salida
+          git add -A
+          git commit -m "capturas de $rama (${{ github.sha }})" 2>$null
+          git push origin HEAD:capturas
+          Pop-Location
